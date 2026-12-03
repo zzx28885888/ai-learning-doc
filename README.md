@@ -44,10 +44,9 @@
 AI入门到实战-独立开发者版.md
 ```
 
-改完后重新生成 HTML：
+改完后，在项目根目录重新生成 HTML：
 
 ```bash
-cd ai-learning-doc
 node .build/build.js
 ```
 

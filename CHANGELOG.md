@@ -8,6 +8,7 @@
 - 移除 README 中的内部仓库说明。
 - 校订读者与定位表述：示例以 Python 为主，Java 提供接入补充；目标调整为“做出可上线的 MVP”。
 - HTML 阅读版增加作者、版本、版权页脚与侧边栏信息。
+- 构建脚本改为相对路径，新增 `npm run build/lint/check/serve`。
 - 新增 `LICENSE`、`LICENSE-CODE`、`PUBLISHING.md`、`CHANGELOG.md`。
 
 ## 1.0 — 2026-12
