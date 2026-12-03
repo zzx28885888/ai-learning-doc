@@ -1,0 +1,12 @@
+const fs = require('fs');
+const p = 'D:/development/gitProject/ai-learning-doc/AI入门到实战-独立开发者版.html';
+const h = fs.readFileSync(p, 'utf8');
+const ids = [...h.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
+const dup = ids.filter((v, i) => ids.indexOf(v) !== i);
+const set = new Set(ids);
+const links = [...h.matchAll(/href="#([^"]+)"/g)].map(m => m[1]);
+const missing = links.filter(x => !set.has(x));
+console.log('bytes', h.length, 'ids', ids.length, 'dups', JSON.stringify([...new Set(dup)]));
+console.log('links', links.length, 'missing', JSON.stringify([...new Set(missing)].slice(0, 30)));
+console.log('h1', (h.match(/<h1/g) || []).length, 'h2', (h.match(/<h2/g) || []).length, 'details', (h.match(/<details/g) || []).length);
+console.log('tables', (h.match(/<table/g) || []).length, 'pre', (h.match(/<pre/g) || []).length);
