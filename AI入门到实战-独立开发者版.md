@@ -5741,30 +5741,32 @@ ARPU = 99 元/月
 
 ## E.2 官方文档入口
 
+以下链接核对日期：2026-12-03。大厂文档域名和路径经常调整，打不开时用站内搜索。
+
 | 主题 | 入口 |
 | --- | --- |
-| OpenAI | `platform.openai.com/docs` |
-| Anthropic | `docs.anthropic.com` |
-| Google Gemini | `ai.google.dev/gemini-api/docs` |
-| DeepSeek | `api-docs.deepseek.com` |
-| 阿里云百炼/Qwen | `help.aliyun.com/zh/model-studio` |
-| MCP | `modelcontextprotocol.io` |
-| A2A | `a2a-protocol.org` |
-| LangChain | `python.langchain.com` |
-| LangGraph | `langchain.com/langgraph` |
-| LlamaIndex | `docs.llamaindex.ai` |
-| Spring AI | `docs.spring.io/spring-ai/reference` |
-| LangChain4j | `docs.langchain4j.dev` |
-| Ollama | `ollama.com/docs` |
-| vLLM | `docs.vllm.ai` |
-| Hugging Face | `huggingface.co/docs` |
-| Ragas | `docs.ragas.io` |
-| Langfuse | `langfuse.com/docs` |
-| Qdrant | `qdrant.tech/documentation` |
-| pgvector | `github.com/pgvector/pgvector` |
-| OWASP LLM Top 10 | `genai.owasp.org` |
-| EU AI Act | `digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai` |
-| 中国网信办 | `www.cac.gov.cn` |
+| OpenAI | [platform.openai.com/docs](https://platform.openai.com/docs) |
+| Anthropic | [docs.anthropic.com](https://docs.anthropic.com) |
+| Google Gemini | [ai.google.dev/gemini-api/docs](https://ai.google.dev/gemini-api/docs) |
+| DeepSeek | [api-docs.deepseek.com](https://api-docs.deepseek.com) |
+| 阿里云百炼/Qwen | [help.aliyun.com/zh/model-studio](https://help.aliyun.com/zh/model-studio) |
+| MCP | [modelcontextprotocol.io](https://modelcontextprotocol.io) |
+| A2A | [a2a-protocol.org](https://a2a-protocol.org) |
+| LangChain | [python.langchain.com](https://python.langchain.com) |
+| LangGraph | [langchain.com/langgraph](https://langchain.com/langgraph) |
+| LlamaIndex | [docs.llamaindex.ai](https://docs.llamaindex.ai) |
+| Spring AI | [docs.spring.io/spring-ai/reference](https://docs.spring.io/spring-ai/reference) |
+| LangChain4j | [docs.langchain4j.dev](https://docs.langchain4j.dev) |
+| Ollama | [docs.ollama.com](https://docs.ollama.com) |
+| vLLM | [docs.vllm.ai](https://docs.vllm.ai) |
+| Hugging Face | [huggingface.co/docs](https://huggingface.co/docs) |
+| Ragas | [docs.ragas.io](https://docs.ragas.io) |
+| Langfuse | [langfuse.com/docs](https://langfuse.com/docs) |
+| Qdrant | [qdrant.tech/documentation](https://qdrant.tech/documentation) |
+| pgvector | [github.com/pgvector/pgvector](https://github.com/pgvector/pgvector) |
+| OWASP LLM Top 10 | [genai.owasp.org](https://genai.owasp.org) |
+| EU AI Act | [digital-strategy.ec.europa.eu](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) |
+| 中国网信办 | [www.cac.gov.cn](https://www.cac.gov.cn) |
 
 ## E.3 学习资源
 
