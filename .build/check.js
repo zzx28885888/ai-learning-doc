@@ -10,3 +10,5 @@ console.log('bytes', h.length, 'ids', ids.length, 'dups', JSON.stringify([...new
 console.log('links', links.length, 'missing', JSON.stringify([...new Set(missing)].slice(0, 30)));
 console.log('h1', (h.match(/<h1/g) || []).length, 'h2', (h.match(/<h2/g) || []).length, 'details', (h.match(/<details/g) || []).length);
 console.log('tables', (h.match(/<table/g) || []).length, 'pre', (h.match(/<pre/g) || []).length);
+console.log('author meta', h.includes('meta name="author" content="mch"'), 'footer', h.includes('class="book-footer"'));
+console.log('local path leak', h.includes('D:\\\\development'), 'internal repo', h.includes('mchGamePro'));
