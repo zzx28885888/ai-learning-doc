@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocQA · 文档问答 MVP</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#1d1d1b; --muted:#6b6b66; --line:#e3e3de; --accent:#2f6f4e; --danger:#a33; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:860px; margin:0 auto; padding:32px 20px 80px; }
+  h1 { font-size:28px; margin:0 0 6px; }
+  .sub { color:var(--muted); margin:0 0 28px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; margin-bottom:18px; }
+  h2 { font-size:17px; margin:0 0 12px; }
+  label { display:block; font-size:14px; color:var(--muted); margin-bottom:6px; }
+  input[type=email], input[type=text], textarea { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
+  textarea { min-height:80px; resize:vertical; }
+  button { padding:10px 16px; border:0; border-radius:8px; background:var(--accent); color:#fff; font:inherit; cursor:pointer; }
+  button:disabled { opacity:.55; cursor:not-allowed; }
+  button.ghost { background:transparent; color:var(--muted); border:1px solid var(--line); }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .status { font-size:14px; color:var(--muted); }
+  .status.err { color:var(--danger); }
+  .key { font-family:ui-monospace,Consolas,monospace; font-size:13px; word-break:break-all; background:#f0f0ec; padding:10px; border-radius:8px; }
+  .answer { white-space:pre-wrap; background:#f7f7f5; border-radius:8px; padding:14px; min-height:60px; }
+  .sources { margin:12px 0 0; padding-left:20px; color:var(--muted); font-size:14px; }
+  .sources li { margin-bottom:6px; }
+  .hidden { display:none; }
+  footer { color:var(--muted); font-size:13px; margin-top:28px; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>DocQA</h1>
+  <p class="sub">上传 Markdown / TXT，基于自己的资料回答问题，并给出引用来源。这是书里的 capstone 骨架，不是成品 SaaS。</p>
+
+  <section class="card" id="auth-card">
+    <h2>1. 获取 API Key</h2>
+    <p class="status" id="auth-status">还没有 key。输入邮箱创建一个免费账号；key 只显示一次。</p>
+    <div class="row" style="margin-top:10px">
+      <input type="email" id="email" placeholder="you@example.com" style="flex:1;min-width:220px">
+      <button id="signup">创建账号</button>
+      <button class="ghost hidden" id="reset">换一个 key</button>
+    </div>
+    <div class="key hidden" id="key-box"></div>
+  </section>
+
+  <section class="card" id="upload-card">
+    <h2>2. 上传资料</h2>
+    <div class="row">
+      <input type="file" id="file" accept=".md,.txt">
+      <button id="upload">上传</button>
+      <span class="status" id="upload-status"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. 提问</h2>
+    <textarea id="question" placeholder="例如：一线城市住宿费上限是多少？"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button id="ask">提问</button>
+      <span class="status" id="ask-status"></span>
+    </div>
+    <div class="answer" id="answer" style="margin-top:14px">回答会显示在这里。</div>
+    <ol class="sources" id="sources"></ol>
+  </section>
+
+  <footer>DocQA capstone · 免费额度用完后返回 402，方便你接支付。示例代码 MIT。</footer>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let apiKey = localStorage.getItem("docqa_key") || "";
+
+function setStatus(el, text, isError = false) {
+  el.textContent = text;
+  el.className = "status" + (isError ? " err" : "");
+}
+
+function showKey(key) {
+  apiKey = key;
+  localStorage.setItem("docqa_key", key);
+  $("key-box").textContent = key;
+  $("key-box").classList.remove("hidden");
+  $("reset").classList.remove("hidden");
+  setStatus($("auth-status"), "已保存到 localStorage。");
+}
+
+async function api(path, options = {}) {
+  const headers = options.headers || {};
+  if (apiKey) headers["Authorization"] = "Bearer " + apiKey;
+  const resp = await fetch(path, { ...options, headers });
+  const data = await resp.json().catch(() => ({}));
+  if (!resp.ok) {
+    const detail = data.detail || data;
+    const message = typeof detail === "string" ? detail : (detail.message || detail.code || JSON.stringify(detail));
+    throw new Error(message + "（HTTP " + resp.status + "）");
+  }
+  return data;
+}
+
+$("signup").onclick = async () => {
+  const email = $("email").value.trim();
+  if (!email) return setStatus($("auth-status"), "先填邮箱。", true);
+  setStatus($("auth-status"), "创建中…");
+  try {
+    const data = await api("/v1/signup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    showKey(data.api_key);
+  } catch (e) {
+    setStatus($("auth-status"), e.message, true);
+  }
+};
+
+$("reset").onclick = () => {
+  localStorage.removeItem("docqa_key");
+  apiKey = "";
+  $("key-box").classList.add("hidden");
+  $("reset").classList.add("hidden");
+  setStatus($("auth-status"), "已清除，填邮箱重新创建。");
+};
+
+$("upload").onclick = async () => {
+  const file = $("file").files[0];
+  if (!file) return setStatus($("upload-status"), "先选一个文件。", true);
+  if (!apiKey) return setStatus($("upload-status"), "先获取 API Key。", true);
+  setStatus($("upload-status"), "上传并向量化中…");
+  const form = new FormData();
+  form.append("file", file);
+  try {
+    const data = await api("/v1/documents", { method: "POST", body: form });
+    setStatus($("upload-status"), `已入库：${data.chunks} 个块。`);
+  } catch (e) {
+    setStatus($("upload-status"), e.message, true);
+  }
+};
+
+$("ask").onclick = async () => {
+  const question = $("question").value.trim();
+  if (!question) return setStatus($("ask-status"), "先写问题。", true);
+  if (!apiKey) return setStatus($("ask-status"), "先获取 API Key。", true);
+  setStatus($("ask-status"), "检索并生成中…");
+  $("answer").textContent = "…";
+  $("sources").innerHTML = "";
+  try {
+    const data = await api("/v1/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question }),
+    });
+    $("answer").textContent = data.answer;
+    $("sources").innerHTML = data.sources
+      .map((s) => `<li><strong>${escapeHtml(s.document)}</strong> · ${s.score}<br>${escapeHtml(s.preview)}…</li>`)
+      .join("");
+    setStatus($("ask-status"), `已用 ${data.usage.used}${data.usage.limit ? " / " + data.usage.limit : ""} 次`);
+  } catch (e) {
+    $("answer").textContent = "请求失败。";
+    setStatus($("ask-status"), e.message, true);
+  }
+};
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+if (apiKey) {
+  $("key-box").textContent = apiKey;
+  $("key-box").classList.remove("hidden");
+  $("reset").classList.remove("hidden");
+  setStatus($("auth-status"), "已从 localStorage 读取 key。");
+  api("/v1/me").then((u) => {
+    setStatus($("auth-status"), `已登录 ${u.email}，已用 ${u.queries_used}${u.limit ? " / " + u.limit : ""} 次。`);
+  }).catch(() => setStatus($("auth-status"), "本地 key 已失效，请重新创建。", true));
+}
+</script>
+</body>
+</html>
