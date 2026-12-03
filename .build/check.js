@@ -1,5 +1,6 @@
 const fs = require('fs');
-const p = 'D:/development/gitProject/ai-learning-doc/AI入门到实战-独立开发者版.html';
+const path = require('path');
+const p = path.join(__dirname, '..', 'AI入门到实战-独立开发者版.html');
 const h = fs.readFileSync(p, 'utf8');
 const ids = [...h.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
 const dup = ids.filter((v, i) => ids.indexOf(v) !== i);

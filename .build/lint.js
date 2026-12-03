@@ -1,5 +1,6 @@
 const fs = require('fs');
-const p = 'D:/development/gitProject/ai-learning-doc/AI入门到实战-独立开发者版.md';
+const path = require('path');
+const p = path.join(__dirname, '..', 'AI入门到实战-独立开发者版.md');
 const lines = fs.readFileSync(p, 'utf8').split(/\r?\n/);
 
 let inFence = false;

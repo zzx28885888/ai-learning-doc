@@ -48,14 +48,26 @@ AI入门到实战-独立开发者版.md
 
 ```bash
 cd ai-learning-doc
-node .build\build.js
+node .build/build.js
 ```
 
 构建依赖是 `.build/node_modules/markdown-it`。如果依赖丢失：
 
 ```bash
 cd .build
-npm.cmd install markdown-it@14.1.0
+npm install markdown-it@14.1.0
+```
+
+Windows PowerShell 下如果 `npm` 不可用，改用 `npm.cmd`。
+
+构建脚本也提供了 npm 命令：
+
+```bash
+cd .build
+npm run build
+npm run lint
+npm run check
+npm run serve
 ```
 
 ### 导出 PDF
