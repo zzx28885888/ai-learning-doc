@@ -868,7 +868,7 @@ print(resp.json()[&quot;message&quot;][&quot;content&quot;])
 <pre><code class="language-bash">python hello_llm.py
 </code></pre>
 <h3>Java 版</h3>
-<p>用 Java 11+ 的 <code>HttpClient</code> 即可，不引入框架：</p>
+<p>用 Java 17+ 的 <code>HttpClient</code> 和文本块即可，不引入框架（Java 11 没有文本块，需要改成字符串拼接）：</p>
 <pre><code class="language-java">import java.net.URI;
 import java.net.http.*;
 import java.time.Duration;

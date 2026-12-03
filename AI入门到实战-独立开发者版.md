@@ -341,7 +341,7 @@ python hello_llm.py
 
 ### Java 版
 
-用 Java 11+ 的 `HttpClient` 即可，不引入框架：
+用 Java 17+ 的 `HttpClient` 和文本块即可，不引入框架（Java 11 没有文本块，需要改成字符串拼接）：
 
 ```java
 import java.net.URI;

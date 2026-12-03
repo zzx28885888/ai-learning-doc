@@ -19,6 +19,7 @@
 | `LICENSE-CODE` | 代码部分许可：MIT |
 | `PUBLISHING.md` | 免费核心 + 收费实战包的发布方案与清单 |
 | `CHANGELOG.md` | 版本变更记录 |
+| `examples/` | 可运行实验，当前包含实验 0，其余逐步整理 |
 | `.build/` | 构建目录，含 Markdown → HTML 脚本与依赖，可忽略 |
 
 ## 快速开始
