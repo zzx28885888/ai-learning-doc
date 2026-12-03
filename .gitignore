@@ -4,3 +4,5 @@
 __pycache__/
 *.pyc
 *.class
+examples/09-mcp-notes/notes/.trash/
+examples/08-tool-agent/output/

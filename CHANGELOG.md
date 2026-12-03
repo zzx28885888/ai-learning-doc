@@ -10,7 +10,9 @@
 - HTML 阅读版增加作者、版本、版权页脚与侧边栏信息。
 - 构建脚本改为相对路径，新增 `npm run build/lint/check/serve`。
 - 新增 `examples/00-hello-llm`（Python + Java），支持 `CHAT_MODEL` / `OLLAMA_BASE_URL` 环境变量。
+- 新增 `examples/05-meeting-json`、`06-local-rag`、`08-tool-agent`、`09-mcp-notes`，均在本机实测。
 - 修正 Java 版本说明：文本块需要 Java 17+，不是 Java 11+。
+- 修正 MCP 代码：兼容 `mcp` 2.x 的 `MCPServer` 改名。
 - 新增 `LICENSE`、`LICENSE-CODE`、`PUBLISHING.md`、`CHANGELOG.md`。
 
 ## 1.0 — 2026-12

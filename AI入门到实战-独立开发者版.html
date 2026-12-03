@@ -495,8 +495,8 @@ img { max-width: 100%; border-radius: 10px; }
     <div class="sidebar-sub">从三节课到独立开发者</div>
     <div class="sidebar-meta">
       <span>14 章</span>
-      <span>约 7.8 万字</span>
-      <span>约 4.3 小时</span>
+      <span>约 7.9 万字</span>
+      <span>约 4.4 小时</span>
       <span>作者 mch</span>
       <span>v1.1 · 2026-12-03</span>
     </div>
@@ -4712,13 +4712,20 @@ LLM 生成答案 / 执行动作
 <hr>
 <h2 id="h2-123">9.7 写一个 MCP Server：笔记助手</h2>
 <h3>准备</h3>
-<pre><code class="language-bash">pip install mcp
+<pre><code class="language-bash">pip install &quot;mcp&gt;=1.2&quot;
 </code></pre>
+<blockquote>
+<p>2026-12 起 <code>mcp</code> 2.x 把 <code>FastMCP</code> 改名为 <code>MCPServer</code>。示例代码用 <code>try/except</code> 同时兼容 1.x 和 2.x；如果你只跑书里的原始片段，也可以先固定 <code>pip install &quot;mcp&lt;2&quot;</code>。</p>
+</blockquote>
 <p>新建 <code>notes_server.py</code>，在 <code>notes/</code> 目录放几篇 Markdown。</p>
 <h3>代码</h3>
 <pre><code class="language-python">import os
 from pathlib import Path
-from mcp.server.fastmcp import FastMCP
+
+try:  # mcp 1.x
+    from mcp.server.fastmcp import FastMCP
+except ModuleNotFoundError:  # mcp 2.x: FastMCP 改名为 MCPServer
+    from mcp.server.mcpserver import MCPServer as FastMCP
 
 NOTES_DIR = Path(os.getenv(&quot;NOTES_DIR&quot;, &quot;./notes&quot;)).resolve()
 NOTES_DIR.mkdir(exist_ok=True)

@@ -3713,8 +3713,10 @@ LLM 生成答案 / 执行动作
 ### 准备
 
 ```bash
-pip install mcp
+pip install "mcp>=1.2"
 ```
+
+> 2026-12 起 `mcp` 2.x 把 `FastMCP` 改名为 `MCPServer`。示例代码用 `try/except` 同时兼容 1.x 和 2.x；如果你只跑书里的原始片段，也可以先固定 `pip install "mcp<2"`。
 
 新建 `notes_server.py`，在 `notes/` 目录放几篇 Markdown。
 
@@ -3723,7 +3725,11 @@ pip install mcp
 ```python
 import os
 from pathlib import Path
-from mcp.server.fastmcp import FastMCP
+
+try:  # mcp 1.x
+    from mcp.server.fastmcp import FastMCP
+except ModuleNotFoundError:  # mcp 2.x: FastMCP 改名为 MCPServer
+    from mcp.server.mcpserver import MCPServer as FastMCP
 
 NOTES_DIR = Path(os.getenv("NOTES_DIR", "./notes")).resolve()
 NOTES_DIR.mkdir(exist_ok=True)
