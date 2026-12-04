@@ -164,8 +164,12 @@ details p { color: var(--muted); margin: 10px 0 0; }
 .waitlist input::placeholder { color: #9a9c92; }
 .waitlist .btn-primary { background: var(--accent); }
 .waitlist .btn-primary:hover { background: #2f7f59; }
-.form-msg { font-size: 13px; color: #c9cbc2; margin-top: 10px; min-height: 20px; }
+.form-msg { font-size: 13px; color: #c9cbc2; margin: 10px 0 0; min-height: 20px; }
 .form-msg.err { color: #f0a4a4; }
+
+.follow-actions { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+.waitlist .btn-ghost { border-color: #4a4c44; color: #fff; }
+.waitlist .btn-ghost:hover { border-color: #fff; }
 
 /* Footer */
 footer { padding: 34px 0 46px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }

@@ -8,27 +8,32 @@
 - 结构：14 章（第 0–13 章）+ 6 个附录
 - 主线：AI → 训练 → 神经网络 → LLM → 提示 → RAG → 多模态 → Agent → MCP → 工程化 → SaaS → 路线图
 
+- GitHub：https://github.com/zzx28885888/ai-learning-doc
+- 在线阅读：https://zzx28885888.github.io/ai-learning-doc/
+
 ## 文件说明
 
 | 文件 | 用途 |
 | --- | --- |
 | `AI入门到实战-独立开发者版.md` | 主文档，可编辑的 Markdown 源文件 |
 | `AI入门到实战-独立开发者版.html` | 阅读版，自带目录、搜索、深色模式、打印样式 |
-| `index.html` | 打开后自动跳到阅读版 |
+| `index.html` | 打开后自动跳到落地页 |
 | `LICENSE` | 文字部分许可：CC BY-NC-SA 4.0 |
 | `LICENSE-CODE` | 代码部分许可：MIT |
 | `PUBLISHING.md` | 免费核心 + 收费实战包的发布方案与清单 |
 | `CHANGELOG.md` | 版本变更记录 |
 | `examples/` | 可运行实验：00–06、08–12 已整理；07 依赖较重，待补 |
 | `capstone/` | 可运行的文档问答 MVP：API Key、上传、RAG、额度、测试、Docker |
-| `site/` | 预售落地页模板，填 `config.js` 后即可部署 |
+| `site/` | 需求验证落地页，已接 GitHub，未开售、不收款 |
 | `.build/` | 构建目录，含 Markdown → HTML 脚本与依赖，可忽略 |
 
 ## 快速开始
 
 ### 阅读
 
-双击 `AI入门到实战-独立开发者版.html`，或双击 `index.html`。
+双击 `AI入门到实战-独立开发者版.html`。
+
+双击 `index.html` 会打开需求验证落地页；点“免费开始读”再进入正文。
 
 阅读版特性：
 
