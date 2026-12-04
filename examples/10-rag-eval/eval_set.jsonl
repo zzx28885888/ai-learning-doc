@@ -1,0 +1,20 @@
+{"id": "q01", "type": "answerable", "question": "Free 套餐最多可以有多少篇笔记？", "sources": ["pricing.md"], "keywords": ["100"]}
+{"id": "q02", "type": "answerable", "question": "Pro 套餐每人每月多少钱？", "sources": ["pricing.md"], "keywords": ["39"]}
+{"id": "q03", "type": "answerable", "question": "Team 套餐最少几个人起购？", "sources": ["pricing.md"], "keywords": ["5"]}
+{"id": "q04", "type": "answerable", "question": "年付有什么优惠？", "sources": ["pricing.md"], "keywords": ["8 折"]}
+{"id": "q05", "type": "answerable", "question": "首次付款后多少天内可以退款？", "sources": ["refund.md"], "keywords": ["14"]}
+{"id": "q06", "type": "answerable", "question": "怎么申请退款？", "sources": ["refund.md"], "keywords": ["联系客服"]}
+{"id": "q07", "type": "answerable", "question": "NoteFlow 用什么方式加密数据？", "sources": ["security.md"], "keywords": ["AES-256"]}
+{"id": "q08", "type": "answerable", "question": "可以把数据放在欧盟区域吗？", "sources": ["security.md"], "keywords": ["法兰克福"]}
+{"id": "q09", "type": "answerable", "question": "NoteFlow 通过过什么安全审计？", "sources": ["security.md"], "keywords": ["SOC 2"]}
+{"id": "q10", "type": "answerable", "question": "Free 套餐的 API 每分钟限流是多少？", "sources": ["api.md"], "keywords": ["30"]}
+{"id": "q11", "type": "answerable", "question": "调用 API 时怎么鉴权？", "sources": ["api.md"], "keywords": ["Bearer"]}
+{"id": "q12", "type": "answerable", "question": "Webhook 失败后最多重试几次？", "sources": ["api.md"], "keywords": ["3 次"]}
+{"id": "q13", "type": "answerable", "question": "支持哪些支付方式？", "sources": ["billing.md"], "keywords": ["支付宝"]}
+{"id": "q14", "type": "answerable", "question": "怎么开增值税专用发票？", "sources": ["billing.md"], "keywords": ["增值税专用发票"]}
+{"id": "q15", "type": "answerable", "question": "客服的工作时间是什么时候？", "sources": ["support.md"], "keywords": ["9:00"]}
+{"id": "q16", "type": "answerable", "question": "P1 故障多久响应？", "sources": ["support.md"], "keywords": ["30 分钟"]}
+{"id": "q17", "type": "answerable", "question": "v2.3 新增了哪些功能？", "sources": ["changelog.md"], "keywords": ["知识图谱"]}
+{"id": "q18", "type": "unanswerable", "question": "NoteFlow 的 CEO 是谁？", "sources": [], "keywords": []}
+{"id": "q19", "type": "unanswerable", "question": "公司总部在哪个城市？", "sources": [], "keywords": []}
+{"id": "q20", "type": "unanswerable", "question": "NoteFlow 有开源版本吗？", "sources": [], "keywords": []}

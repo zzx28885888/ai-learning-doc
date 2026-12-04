@@ -115,7 +115,7 @@ ai-learning-doc/
 ### 第 2–4 周：补实战包
 
 - 把 13 个实验整理成可运行目录。
-- 加 20 条评测集和脚本。
+- [x] 加 20 条评测集和脚本（`examples/10-rag-eval`）。
 - 做 capstone v0（已完成，见 `capstone/`）。
 - 目标：至少 3 个读者能按 README 跑通。
 

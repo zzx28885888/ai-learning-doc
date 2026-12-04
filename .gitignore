@@ -8,3 +8,4 @@ examples/09-mcp-notes/notes/.trash/
 examples/08-tool-agent/output/
 capstone/data/
 capstone/.env
+examples/10-rag-eval/results.json
