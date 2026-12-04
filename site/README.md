@@ -1,6 +1,11 @@
 # 落地页
 
-`site/` 是需求验证页，不是收款页。它目前只做三件事：
+`site/` 是需求验证页，不是收款页。已部署到 GitHub Pages：
+
+- 落地页：https://zzx28885888.github.io/ai-learning-doc/site/
+- 根地址：https://zzx28885888.github.io/ai-learning-doc/
+
+它目前只做三件事：
 
 1. 让人读到完整免费正文。
 2. 说明实战包计划包含什么、大概什么价。
