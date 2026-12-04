@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: .build/package-lock.json
+
+      - name: Install build dependencies
+        working-directory: .build
+        run: npm ci
+
+      - name: Build HTML
+        run: node .build/build.js
+
+      - name: Lint Markdown
+        run: node .build/lint.js
+
+      - name: Check generated HTML
+        run: node .build/check.js
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install capstone dependencies
+        run: pip install -r capstone/requirements.txt
+
+      - name: Run capstone tests
+        run: pytest -q capstone
+
+      - name: Compile example scripts
+        run: |
+          python -m py_compile \
+            examples/00-hello-llm/python/hello_llm.py \
+            examples/01-three-prompts/prompt_compare.py \
+            examples/02-first-classifier/classifier.py \
+            examples/03-tiny-network/train_tiny_net.py \
+            examples/04-token-temperature-cost/token_cost.py \
+            examples/04-token-temperature-cost/temperature.py \
+            examples/05-meeting-json/meeting_json.py \
+            examples/06-local-rag/rag.py \
+            examples/08-tool-agent/agent.py \
+            examples/09-mcp-notes/notes_server.py \
+            examples/10-rag-eval/run_eval.py \
+            examples/12-prd-unit-economics/unit_economics.py
