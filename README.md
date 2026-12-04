@@ -24,7 +24,7 @@
 | `index.html` | 打开后自动跳到落地页 |
 | `LICENSE` | 文字部分许可：CC BY-NC-SA 4.0 |
 | `LICENSE-CODE` | 代码部分许可：MIT |
-| `PUBLISHING.md` | 免费核心 + 收费实战包的发布方案与清单 |
+| `PUBLISHING.md` | 公开版发布说明；详细运营与付费内容在私有仓库 |
 | `CHANGELOG.md` | 版本变更记录 |
 | `examples/` | 可运行实验：00–06、08–12 已整理；07 依赖较重，待补 |
 | `capstone/` | 可运行的文档问答 MVP：API Key、上传、RAG、额度、测试、Docker |

@@ -18,6 +18,7 @@
 - 新增 `site/`：需求验证落地页，含免费/付费对比、FAQ、GitHub 入口和部署说明；未开售、不收款。
 - 发布到 GitHub：https://github.com/zzx28885888/ai-learning-doc
 - 根 `index.html` 改为跳转落地页，免费正文仍可直接打开。
+- 拆分公开免费层与私有付费交付仓库；公开仓库不再展开定价、渠道和运营细节。
 - 修正 Java 版本说明：文本块需要 Java 17+，不是 Java 11+。
 - 修正 MCP 代码：兼容 `mcp` 2.x 的 `MCPServer` 改名。
 - 新增 `LICENSE`、`LICENSE-CODE`、`PUBLISHING.md`、`CHANGELOG.md`。
