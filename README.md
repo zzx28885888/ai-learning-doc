@@ -1,5 +1,9 @@
 # AI 入门到实战 · 独立开发者版
 
+[![CI](https://github.com/zzx28885888/ai-learning-doc/actions/workflows/ci.yml/badge.svg)](https://github.com/zzx28885888/ai-learning-doc/actions/workflows/ci.yml)
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/text-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE-CODE)
+
 一本面向“有 Python 基础、想真正做出 AI 产品”的中文入门书；Java 读者可参考各章补充。
 
 - 作者：mch
