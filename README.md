@@ -19,7 +19,7 @@
 | `LICENSE-CODE` | 代码部分许可：MIT |
 | `PUBLISHING.md` | 免费核心 + 收费实战包的发布方案与清单 |
 | `CHANGELOG.md` | 版本变更记录 |
-| `examples/` | 可运行实验：00、05、06、08、09、10 已整理，其余逐步补齐 |
+| `examples/` | 可运行实验：00–06、08–12 已整理；07 依赖较重，待补 |
 | `capstone/` | 可运行的文档问答 MVP：API Key、上传、RAG、额度、测试、Docker |
 | `.build/` | 构建目录，含 Markdown → HTML 脚本与依赖，可忽略 |
 

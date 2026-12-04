@@ -9,18 +9,18 @@
 | 编号 | 实验 | 状态 |
 | --- | --- | --- |
 | 00 | 把本地模型跑通 | 已整理，Python 已实测 |
-| 01 | 同一问题，三种问法 | 待整理 |
-| 02 | 训练你的第一个分类器 | 待整理 |
-| 03 | 20 行训练一个神经网络 | 待整理 |
-| 04 | 分词、温度与成本 | 待整理 |
+| 01 | 同一问题，三种问法 | 已整理，已实测 |
+| 02 | 训练你的第一个分类器 | 已整理，已实测 |
+| 03 | 20 行训练一个神经网络 | 已整理，已实测（sklearn 版） |
+| 04 | 分词、温度与成本 | 已整理，已实测 |
 | 05 | 会议纪要转 JSON | 已整理，已实测 |
 | 06 | 50 行做一个本地知识库 | 已整理，已实测 |
-| 07 | 用 YOLO 识别一张图 | 待整理 |
+| 07 | 用 YOLO 识别一张图 | 待整理（依赖 PyTorch，较重） |
 | 08 | 查天气、算数、写文件的 Agent | 已整理，已实测 |
 | 09 | 给笔记 Server 加一个“危险工具” | 已整理，已实测 |
 | 10 | 给 RAG 建 20 条评测 | 已整理，已实测 |
-| 11 | 拆一个你常用的 AI 产品 | 待整理 |
-| 12 | 一页 PRD + 单位经济 | 待整理 |
+| 11 | 拆一个你常用的 AI 产品 | 已整理（模板 + 示例） |
+| 12 | 一页 PRD + 单位经济 | 已整理，已实测 |
 
 ## 约定
 
@@ -57,6 +57,9 @@ export CHAT_MODEL="qwen3.6:35b-a3b-q4_K_M-8k"
 | requests | 2.34.2 |
 | numpy | 2.5.5 |
 | jsonschema | 4.26.0 |
+| scikit-learn | 1.9.1 |
+| matplotlib | 3.11.2 |
+| tiktoken | 0.14.0 |
 | mcp | 2.3.0 |
 | Ollama | 本地已启动 |
 | 对话模型 | `qwen3.6:35b-a3b-q4_K_M-8k` |
@@ -65,14 +68,20 @@ export CHAT_MODEL="qwen3.6:35b-a3b-q4_K_M-8k"
 实测通过：
 
 - `00-hello-llm`：Python 版
+- `01-three-prompts`：三种问法 + 自动观察表
+- `02-first-classifier`：三种训练集比例
+- `03-tiny-network`：MLP 决策边界图
+- `04-token-temperature-cost`：token 切法、成本、三档温度
 - `05-meeting-json`：结构化输出 + Schema 校验
 - `06-local-rag`：检索 + 回答（3 个块）
 - `08-tool-agent`：天气 → 计算 → 最终答案
 - `09-mcp-notes`：搜索、读取、危险工具开关、移入 `.trash/`
 - `10-rag-eval`：20 条评测，Hit@4 = 0.88，拒答正确率 = 1.00
+- `12-prd-unit-economics`：默认假设下毛利率 82.8%，回本 2.4 个月
 
 未实测：
 
+- `07-yolo-detect`：依赖 PyTorch / ultralytics，尚未整理
 - Java 版（这台机器没有 `java` / `javac`）
 - macOS / Linux
 - `bge-m3` 等其他 embedding 模型

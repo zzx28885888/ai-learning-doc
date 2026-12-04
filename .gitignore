@@ -9,3 +9,5 @@ examples/08-tool-agent/output/
 capstone/data/
 capstone/.env
 examples/10-rag-eval/results.json
+examples/01-three-prompts/outputs.md
+examples/03-tiny-network/decision_boundary.png

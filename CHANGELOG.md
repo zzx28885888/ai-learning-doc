@@ -11,7 +11,9 @@
 - 构建脚本改为相对路径，新增 `npm run build/lint/check/serve`。
 - 新增 `examples/00-hello-llm`（Python + Java），支持 `CHAT_MODEL` / `OLLAMA_BASE_URL` 环境变量。
 - 新增 `examples/05-meeting-json`、`06-local-rag`、`08-tool-agent`、`09-mcp-notes`，均在本机实测。
+- 新增 `examples/01-three-prompts`、`02-first-classifier`、`03-tiny-network`、`04-token-temperature-cost`、`11-product-teardown`、`12-prd-unit-economics`。
 - 新增 `examples/10-rag-eval`：20 条评测集 + Hit@4/拒答脚本，基线 Hit@4 = 0.88。
+- `03-tiny-network` 提供 sklearn 版，避免为了看决策边界安装 PyTorch。
 - 新增 `capstone/`：文档问答 MVP，含 API Key 鉴权、上传、RAG、额度、7 个测试、Dockerfile。
 - 修正 Java 版本说明：文本块需要 Java 17+，不是 Java 11+。
 - 修正 MCP 代码：兼容 `mcp` 2.x 的 `MCPServer` 改名。
