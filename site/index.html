@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 入门到实战 · 独立开发者版 — 从看懂到做出能收费的 MVP</title>
+<meta name="description" content="一本面向有 Python 基础、想做出 AI 产品的实战书。14 章 + 6 附录，覆盖 LLM、提示、RAG、Agent、MCP、工程化与 AI SaaS。免费核心 + 可运行实战包。">
+<meta name="author" content="mch">
+<meta property="og:title" content="AI 入门到实战 · 独立开发者版">
+<meta property="og:description" content="从看懂 AI，到做出能收费的 MVP。免费核心 + 可运行实战包。">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <div class="brand">AI 入门到实战<span> · 独立开发者版</span></div>
+    <div class="nav-links">
+      <a href="#who">适合谁</a>
+      <a href="#inside">包含什么</a>
+      <a href="#pricing">价格</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="#waitlist">开售提醒</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">14 章 · 6 附录 · 12 个可运行实验</div>
+      <h1>从看懂 AI，<br>到做出<em>能收费的 MVP</em></h1>
+      <p class="lead">
+        不是模型原理大全，也不是 API 速查。它把 LLM、提示、RAG、Agent、MCP、工程化和 AI SaaS
+        串成一条线，让你从“知道概念”走到“能跑、能改、能上线”。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" id="free-read" href="../AI入门到实战-独立开发者版.html">免费开始读</a>
+        <a class="btn btn-ghost" href="#waitlist">开售时通知我</a>
+      </div>
+      <p class="hero-note">免费版是完整正文，不删章、不阉割实验。付费版卖的是可运行仓库、评测、capstone 和更新。</p>
+    </div>
+
+    <aside class="cover">
+      <div class="cover-tag">Open Core</div>
+      <h2>AI 入门到实战<br>独立开发者版</h2>
+      <p>作者：mch · 版本 1.1 · 资料截止 2026-12</p>
+      <ul>
+        <li><span>主线</span><span>AI → LLM → RAG → Agent → SaaS</span></li>
+        <li><span>实验</span><span>12 个可运行目录</span></li>
+        <li><span>代码</span><span>Python 为主，Java 补充</span></li>
+        <li><span>目标</span><span>做出可上线的 MVP</span></li>
+      </ul>
+    </aside>
+  </div>
+</header>
+
+<section id="who">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>这本书写给谁</h2>
+      <p>如果你已经会写代码，但不想只停留在“调个 API 试试”，这本书就是给你准备的。</p>
+    </div>
+    <div class="who">
+      <div class="card">
+        <h3>✓ 适合你，如果你……</h3>
+        <ul>
+          <li>有 Python 基础，能读懂函数和 HTTP 请求</li>
+          <li>想做一个自己的 AI 产品，而不是只学理论</li>
+          <li>需要把 RAG、Agent、MCP 串成完整系统</li>
+          <li>关心成本、评测、权限、部署这些“上线前”的事</li>
+          <li>喜欢先跑通，再理解为什么</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>✗ 不适合你，如果你……</h3>
+        <ul>
+          <li>想找“包就业”“月入十万”的速成课</li>
+          <li>完全没写过代码，需要从变量和循环学起</li>
+          <li>只想看论文推导和数学证明</li>
+          <li>期待一本书讲完所有框架的最新 API</li>
+          <li>不愿意动手跑实验</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="outcomes" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>读完你能做出什么</h2>
+      <p>不是“了解”，是能拿出来讲、能继续改的东西。</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>一个能用的 RAG 问答</h3>
+        <p>会切块、会选 embedding、会做引用、会用 20 条评测判断“改完到底有没有变好”。</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>一个带工具的 Agent</h3>
+        <p>理解 Agent 循环、工具调用、人工确认和停止条件，而不是只会写 prompt。</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>一个能上线的 MVP</h3>
+        <p>有鉴权、有额度、有测试、有 Docker，知道上线前还缺哪几块。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="inside" style="background:#fffefb;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>书里有什么</h2>
+      <p>14 章按“原理 → 能力 → 工程 → 产品”推进，每一章都尽量落到可运行的代码。</p>
+    </div>
+    <div class="toc">
+      <div><span>00</span>准备：环境、模型、成本与边界</div>
+      <div><span>01</span>AI 是什么：从规则到学习</div>
+      <div><span>02</span>模型怎么学：数据、损失、梯度下降</div>
+      <div><span>03</span>神经网络：从感知机到 Transformer</div>
+      <div><span>04</span>LLM：token、温度、上下文与幻觉</div>
+      <div><span>05</span>提示与结构化输出</div>
+      <div><span>06</span>RAG：把资料变成答案</div>
+      <div><span>07</span>多模态：图、音、视频</div>
+      <div><span>08</span>Agent：循环、工具与确认</div>
+      <div><span>09</span>MCP：把能力接给模型</div>
+      <div><span>10</span>工程化：评测、日志、权限、成本</div>
+      <div><span>11</span>AI 产品地图：谁在赚钱</div>
+      <div><span>12</span>AI SaaS：选题、定价、单位经济</div>
+      <div><span>13</span>90 天路线图与作品集</div>
+    </div>
+    <p class="price-note">附录包含术语表、Prompt 模板、检查清单、官方文档入口、版本记录与许可说明。</p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>免费核心 + 实战包</h2>
+      <p>正文免费。付费的是“省时间”和“能直接跑”的部分，不是把书锁起来。</p>
+    </div>
+    <div class="pricing">
+      <div class="plan">
+        <h3>免费核心</h3>
+        <div class="price">¥0</div>
+        <p class="desc">先判断这本书值不值得你花时间。</p>
+        <ul>
+          <li>完整 14 章 + 6 附录</li>
+          <li>HTML / Markdown 阅读版</li>
+          <li>12 个实验的书中代码</li>
+          <li>可打印 PDF</li>
+          <li>许可：文字 CC BY-NC-SA，代码 MIT</li>
+        </ul>
+        <a class="btn btn-ghost" id="free-read-2" href="../AI入门到实战-独立开发者版.html">开始阅读</a>
+      </div>
+
+      <div class="plan featured">
+        <div class="badge">早鸟计划</div>
+        <h3>实战包</h3>
+        <div class="price">¥69 <small>计划价</small></div>
+        <p class="desc">适合想少踩坑、直接动手的人。</p>
+        <ul>
+          <li>可运行示例仓库（含依赖与预期输出）</li>
+          <li>20 条 RAG 评测集与脚本</li>
+          <li>DocQA capstone：鉴权、额度、测试、Docker</li>
+          <li>提示模板与检查清单</li>
+          <li>12 个月更新与勘误</li>
+          <li>读者群 / 集中答疑</li>
+        </ul>
+        <a class="btn btn-primary buy" href="#waitlist">开售时通知我</a>
+      </div>
+
+      <div class="plan">
+        <h3>完整版</h3>
+        <div class="price">¥129 <small>计划价</small></div>
+        <p class="desc">适合要把 AI 接进现有系统的人。</p>
+        <ul>
+          <li>实战包全部内容</li>
+          <li>Java 并行线：Spring AI / LangChain4j</li>
+          <li>部署与上线检查清单</li>
+          <li>1 次代码 / 架构 review</li>
+          <li>优先答疑</li>
+        </ul>
+        <a class="btn btn-ghost buy" href="#waitlist">开售时通知我</a>
+      </div>
+    </div>
+    <p class="price-note">当前是预售准备页，价格为计划价，开售时以购买页为准。虚拟内容开售后会写清退款规则；预售阶段可随时退。</p>
+  </div>
+</section>
+
+<section id="compare" style="padding-top:0">
+  <div class="wrap">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>内容</th><th>免费核心</th><th>实战包</th><th>完整版</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>完整正文与附录</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>HTML / Markdown / PDF</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>12 个可运行实验</td><td>书中代码</td><td>完整目录 + 依赖 + 排错</td><td>完整目录 + 依赖 + 排错</td></tr>
+          <tr><td>20 条 RAG 评测</td><td>—</td><td>✓</td><td>✓</td></tr>
+          <tr><td>DocQA capstone</td><td>—</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Java 并行线</td><td>章节补充</td><td>—</td><td>✓</td></tr>
+          <tr><td>更新与答疑</td><td>—</td><td>12 个月</td><td>12 个月 + 优先</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="author">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>作者</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>mch</h3>
+        <p>独立开发者，关注 AI 应用与工程化。写这本书，是因为市面上“讲原理”和“教调 API”的内容很多，但把两者接到“能上线的产品”这一步的内容很少。</p>
+        <p style="margin-top:12px">书里的边界、失败和成本都尽量写出来。没有“包会”，只有可复现的步骤和可检查的结果。</p>
+      </div>
+      <div class="card">
+        <h3>这本书的原则</h3>
+        <ul style="color:var(--muted);padding-left:20px;margin:0">
+          <li>先跑通，再解释</li>
+          <li>能本地就不依赖云</li>
+          <li>能算清楚的成本，不拍脑袋</li>
+          <li>不把“用了 AI”当卖点</li>
+          <li>免费版不故意留坑</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>常见问题</h2>
+    </div>
+    <details open>
+      <summary>需要什么基础？</summary>
+      <p>需要能读写 Python（函数、类、HTTP 请求、虚拟环境）。不需要线性代数或微积分。Java 读者可以看各章补充，完整版会提供 Java 并行线。</p>
+    </details>
+    <details>
+      <summary>需要 GPU 吗？</summary>
+      <p>不需要。书里的实验默认用本地 Ollama 小模型，CPU 也能跑，只是慢。你也可以把模型换成任意兼容 OpenAI API 的服务。</p>
+    </details>
+    <details>
+      <summary>和网上的免费教程有什么区别？</summary>
+      <p>它不是知识点合集，而是一条从原理到上线的路线：每章有实验，RAG 有评测，最后有一个带鉴权、额度、测试和 Docker 的 capstone。免费正文已经完整，付费版主要省你搭环境和踩坑的时间。</p>
+    </details>
+    <details>
+      <summary>付费版是“换个封面的 PDF”吗？</summary>
+      <p>不是。付费版的核心是可运行仓库、评测集、capstone、更新和答疑。代码本来就用 MIT 许可，不靠保密收费。</p>
+    </details>
+    <details>
+      <summary>Java 内容多吗？</summary>
+      <p>当前正文以 Python 为主，Java 是各章补充。完整版计划补 Spring AI / LangChain4j 的并行实现，但不会假装它已经和 Python 线一样完整。</p>
+    </details>
+    <details>
+      <summary>更新多久？会一直更新吗？</summary>
+      <p>实战包和完整版包含 12 个月更新与勘误。到期后已购买内容仍可继续使用，但不承诺永久更新。</p>
+    </details>
+    <details>
+      <summary>能用于公司项目吗？</summary>
+      <p>代码是 MIT，可以用在商业项目。文字是 CC BY-NC-SA 4.0：可以转载和改编，但要署名、非商业、相同协议。公司内部培训请单独联系。</p>
+    </details>
+  </div>
+</section>
+
+<section id="waitlist">
+  <div class="wrap">
+    <div class="waitlist">
+      <div>
+        <h2>开售时通知你</h2>
+        <p>只发开售、早鸟价和一次内容更新，不发营销邮件。你也可以先读免费版，再决定要不要买。</p>
+      </div>
+      <div>
+        <form id="waitlist-form" novalidate>
+          <input type="email" id="waitlist-email" placeholder="you@example.com" autocomplete="email" required>
+          <button class="btn btn-primary" type="submit">加入名单</button>
+        </form>
+        <div class="form-msg" id="waitlist-msg"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 mch · 文字 <a href="../LICENSE">CC BY-NC-SA 4.0</a> · 代码 <a href="../LICENSE-CODE">MIT</a></div>
+    <div><a href="#pricing">价格</a> · <a href="#faq">FAQ</a> · <a href="#waitlist">开售提醒</a></div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

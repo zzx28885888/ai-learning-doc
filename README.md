@@ -21,6 +21,7 @@
 | `CHANGELOG.md` | 版本变更记录 |
 | `examples/` | 可运行实验：00–06、08–12 已整理；07 依赖较重，待补 |
 | `capstone/` | 可运行的文档问答 MVP：API Key、上传、RAG、额度、测试、Docker |
+| `site/` | 预售落地页模板，填 `config.js` 后即可部署 |
 | `.build/` | 构建目录，含 Markdown → HTML 脚本与依赖，可忽略 |
 
 ## 快速开始

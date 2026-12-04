@@ -15,6 +15,7 @@
 - 新增 `examples/10-rag-eval`：20 条评测集 + Hit@4/拒答脚本，基线 Hit@4 = 0.88。
 - `03-tiny-network` 提供 sklearn 版，避免为了看决策边界安装 PyTorch。
 - 新增 `capstone/`：文档问答 MVP，含 API Key 鉴权、上传、RAG、额度、7 个测试、Dockerfile。
+- 新增 `site/`：预售落地页模板，含免费/付费对比、FAQ、名单表单和部署说明。
 - 修正 Java 版本说明：文本块需要 Java 17+，不是 Java 11+。
 - 修正 MCP 代码：兼容 `mcp` 2.x 的 `MCPServer` 改名。
 - 新增 `LICENSE`、`LICENSE-CODE`、`PUBLISHING.md`、`CHANGELOG.md`。
