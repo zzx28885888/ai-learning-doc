@@ -635,7 +635,7 @@ ${body}
 <footer class="book-footer">
   <p><strong>AI 入门到实战 · 独立开发者版</strong> · v${version}</p>
   <p>作者：${author} · © 2026 ${author}</p>
-  <p>文字采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>；代码采用 MIT。收费实战包按单独商业许可提供。</p>
+  <p>文字采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>；代码采用 MIT。付费内容（实战交付包 / 专业版）按单独商业许可提供。</p>
 </footer>
 </main>
 

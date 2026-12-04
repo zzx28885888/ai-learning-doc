@@ -12,7 +12,7 @@ window.SITE_CONFIG = {
   // 反馈入口：新建 issue
   issuesUrl: "https://github.com/zzx28885888/ai-learning-doc/issues/new",
 
-  // 实战包购买页。未开售时留空，购买按钮会滚到“关注更新”区
+  // 实战交付包购买页。未开售时留空，购买按钮会滚到“关注更新”区
   buyUrl: "",
 
   // 是否显示“早鸟价”
