@@ -114,23 +114,28 @@ def ask(body: AskIn, user: dict = Depends(require_user)) -> dict:
     if not chunks:
         raise HTTPException(status_code=409, detail={"code": "no_documents"})
 
+    allowed, usage = db.check_quota(user["id"], settings.free_queries)
+    if not allowed:
+        raise HTTPException(status_code=402, detail=_quota_detail(usage))
+
     hits = rag.retrieve(body.question, chunks, body.k)
     text = rag.answer(body.question, hits)
 
     allowed, usage = db.consume_quota(user["id"], settings.free_queries)
     if not allowed:
-        raise HTTPException(
-            status_code=402,
-            detail={
-                "code": usage["reason"],
-                "message": "免费额度已用完，请升级套餐。",
-                "limit": usage.get("limit"),
-                "used": usage.get("used"),
-            },
-        )
+        raise HTTPException(status_code=402, detail=_quota_detail(usage))
 
     return {
         "answer": text,
         "sources": rag.build_sources(hits),
         "usage": usage,
+    }
+
+
+def _quota_detail(usage: dict) -> dict:
+    return {
+        "code": usage["reason"],
+        "message": "免费额度已用完，请升级套餐。",
+        "limit": usage.get("limit"),
+        "used": usage.get("used"),
     }

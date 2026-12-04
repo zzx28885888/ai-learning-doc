@@ -153,6 +153,20 @@ def list_chunks(user_id: int) -> list[dict]:
     ]
 
 
+def check_quota(user_id: int, free_queries: int) -> tuple[bool, dict]:
+    """Check the quota without consuming it, so over-quota requests do not run the model."""
+    with connect() as conn:
+        row = conn.execute(
+            "SELECT plan, queries_used FROM users WHERE id = ?", (user_id,)
+        ).fetchone()
+    if row is None:
+        return False, {"reason": "user_not_found"}
+    limit = free_queries if row["plan"] == "free" else None
+    if limit is not None and row["queries_used"] >= limit:
+        return False, {"reason": "quota_exceeded", "limit": limit, "used": row["queries_used"]}
+    return True, {"plan": row["plan"], "used": row["queries_used"], "limit": limit}
+
+
 def consume_quota(user_id: int, free_queries: int) -> tuple[bool, dict]:
     """Atomically check and increment the query counter."""
     with connect() as conn:
