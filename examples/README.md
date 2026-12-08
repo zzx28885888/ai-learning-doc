@@ -15,7 +15,7 @@
 | 04 | 分词、温度与成本 | 已整理，已实测 |
 | 05 | 会议纪要转 JSON | 已整理，已实测 |
 | 06 | 50 行做一个本地知识库 | 已整理，已实测 |
-| 07 | 用 YOLO 识别一张图 | 待整理（依赖 PyTorch，较重） |
+| 07 | 用 YOLO 识别一张图 | 已整理（依赖 PyTorch / ultralytics，较重） |
 | 08 | 查天气、算数、写文件的 Agent | 已整理，已实测 |
 | 09 | 给笔记 Server 加一个“危险工具” | 已整理，已实测 |
 | 10 | 给 RAG 建 20 条评测 | 已整理，已实测 |
@@ -81,7 +81,7 @@ export CHAT_MODEL="qwen3.6:35b-a3b-q4_K_M-8k"
 
 未实测：
 
-- `07-yolo-detect`：依赖 PyTorch / ultralytics，尚未整理
+- `07-yolo-detect`：已整理，依赖较重，尚未本机实测
 - Java 版（这台机器没有 `java` / `javac`）
 - macOS / Linux
 - `bge-m3` 等其他 embedding 模型

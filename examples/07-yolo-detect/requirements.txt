@@ -1,0 +1,2 @@
+ultralytics>=8.0,<9
+torch>=2.0,<3
