@@ -31,6 +31,14 @@
 
 ## 快速检查
 
+先运行零依赖自检脚本确认 Python 与本地 Ollama 状态：
+
+```bash
+python examples/check_env.py
+```
+
+也可以直接查看本机模型：
+
 ```bash
 ollama list
 ```

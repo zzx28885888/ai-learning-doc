@@ -40,9 +40,20 @@ jobs:
       - name: Run capstone tests
         run: pytest -q capstone
 
+      - name: Check site config JS syntax
+        run: node --check site/config.js && node --check site/app.js
+
+      - name: Boundary and secret leak check
+        run: |
+          if grep -rnE "ai-learning-doc-pro|sk-[A-Za-z0-9]{20,}" README.md PUBLISHING.md site examples capstone; then
+            echo "Found forbidden private repo reference or potential secret"
+            exit 1
+          fi
+
       - name: Compile example scripts
         run: |
           python -m py_compile \
+            examples/check_env.py \
             examples/00-hello-llm/python/hello_llm.py \
             examples/01-three-prompts/prompt_compare.py \
             examples/02-first-classifier/classifier.py \
@@ -51,6 +62,7 @@ jobs:
             examples/04-token-temperature-cost/temperature.py \
             examples/05-meeting-json/meeting_json.py \
             examples/06-local-rag/rag.py \
+            examples/07-yolo-detect/yolo.py \
             examples/08-tool-agent/agent.py \
             examples/09-mcp-notes/notes_server.py \
             examples/10-rag-eval/run_eval.py \
