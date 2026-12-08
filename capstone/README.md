@@ -45,10 +45,10 @@ python -m venv .venv
 # source .venv/bin/activate
 
 pip install -r requirements.txt
-uvicorn app.main:app --reload
+uvicorn app.main:app --reload --port 8081
 ```
 
-打开 http://127.0.0.1:8000 。
+打开 http://127.0.0.1:8081 。
 
 先确认 Ollama 有模型：
 
@@ -68,7 +68,7 @@ $env:CHAT_MODEL="qwen3.6:35b-a3b-q4_K_M-8k"
 创建账号：
 
 ```bash
-curl -X POST http://127.0.0.1:8000/v1/signup \
+curl -X POST http://127.0.0.1:8081/v1/signup \
   -H "Content-Type: application/json" \
   -d '{"email":"you@example.com"}'
 ```
@@ -82,7 +82,7 @@ export DOCQA_KEY="dq_..."
 上传：
 
 ```bash
-curl -X POST http://127.0.0.1:8000/v1/documents \
+curl -X POST http://127.0.0.1:8081/v1/documents \
   -H "Authorization: Bearer $DOCQA_KEY" \
   -F "file=@../examples/06-local-rag/docs/expense_policy.md"
 ```
@@ -90,7 +90,7 @@ curl -X POST http://127.0.0.1:8000/v1/documents \
 提问：
 
 ```bash
-curl -X POST http://127.0.0.1:8000/v1/ask \
+curl -X POST http://127.0.0.1:8081/v1/ask \
   -H "Authorization: Bearer $DOCQA_KEY" \
   -H "Content-Type: application/json" \
   -d '{"question":"一线城市住宿费上限是多少？","k":3}'
@@ -119,12 +119,12 @@ pytest -q
 
 ```powershell
 $env:FAKE_LLM="1"
-uvicorn app.main:app --reload
+uvicorn app.main:app --reload --port 8081
 ```
 
 ```bash
 export FAKE_LLM=1
-uvicorn app.main:app --reload
+uvicorn app.main:app --reload --port 8081
 ```
 
 假模型只用于跑通流程，回答固定，embedding 是哈希向量，不具备真实语义检索能力。
@@ -133,7 +133,7 @@ uvicorn app.main:app --reload
 
 ```bash
 docker build -t docqa .
-docker run --rm -p 8000:8000 -v docqa-data:/data --add-host=host.docker.internal:host-gateway docqa
+docker run --rm -p 8081:8000 -v docqa-data:/data --add-host=host.docker.internal:host-gateway docqa
 ```
 
 容器里访问宿主机 Ollama 时：
