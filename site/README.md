@@ -16,10 +16,10 @@
 在仓库根目录：
 
 ```bash
-python -m http.server 8080
+python -m http.server 8081
 ```
 
-打开 http://127.0.0.1:8080/site/ 。
+打开 http://127.0.0.1:8081/site/ 。
 
 不要直接双击 `index.html`：`config.js`、`styles.css` 和免费阅读链接在 `file://` 下可能行为不一致。
 
