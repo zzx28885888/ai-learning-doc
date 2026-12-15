@@ -9,8 +9,8 @@
 <meta property="og:title" content="AI 入门到实战 · 独立开发者版">
 <meta property="og:description" content="从看懂 AI，到做出能收费的 MVP。免费完整正文 + 实战交付包。">
 <meta property="og:type" content="website">
-<link rel="icon" href="favicon.svg?v=20261208" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261208">
+<link rel="icon" href="favicon.svg?v=20261215" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=20261215">
 </head>
 <body>
 
@@ -46,7 +46,7 @@
     <aside class="cover">
       <div class="cover-tag">Open Core</div>
       <h2>AI 入门到实战<br>独立开发者版</h2>
-      <p>作者：mch · 版本 1.1 · 资料截止 2026-12</p>
+      <p>作者：mch · 版本 1.2 · 资料截止 2026-12</p>
       <ul>
         <li><span>主线</span><span>AI → LLM → RAG → Agent → SaaS</span></li>
         <li><span>实验</span><span>13 个实验目录</span></li>
@@ -166,22 +166,22 @@
       <div class="plan featured">
         <div class="badge" id="launch-badge">开售待定</div>
         <h3>实战交付包</h3>
-        <div class="price">¥69 <small>意向价</small></div>
+        <div class="price" id="practice-price">¥69 <small>意向价</small></div>
         <p class="desc">适合想少踩坑、直接动手的人。</p>
         <ul>
-          <li>私有交付仓库访问权</li>
+          <li>版本化交付包</li>
           <li>扩展评测：50–100 条 + 对比结果</li>
           <li>生产级 capstone：Postgres、异步、鉴权、额度</li>
           <li>部署与上线检查清单</li>
           <li>12 个月更新与勘误</li>
           <li>集中答疑</li>
         </ul>
-        <a class="btn btn-primary buy" href="#follow">关注开售通知</a>
+        <a class="btn btn-primary buy" id="practice-buy" id="pro-buy" href="#follow">关注开售通知</a>
       </div>
 
       <div class="plan">
         <h3>专业版</h3>
-        <div class="price">¥129 <small>意向价</small></div>
+        <div class="price" id="pro-price">¥129 <small>意向价</small></div>
         <p class="desc">适合要把 AI 接进现有系统的人。</p>
         <ul>
           <li>实战交付包全部内容</li>
@@ -192,7 +192,7 @@
         <a class="btn btn-ghost buy" href="#follow">关注开售通知</a>
       </div>
     </div>
-    <p class="price-note">当前未开售，本页不收款、不接支付。价格只是意向价，用来判断需求；开售后会在本页写清最终价格、交付方式和退款规则，并显示开售日期与早鸟价（如已配置 <code>launchDate</code> / <code>earlyBirdPrice</code>）。付费内容通过私有仓库或交付包提供，不会放进公开仓库；首发渠道以抖音为主，淘宝和独立页面作为补充。</p>
+    <p class="price-note" id="sale-note">当前未开售，标价仅供意向登记参考，请勿付款。</p>
   </div>
 </section>
 
@@ -264,15 +264,15 @@
     </details>
     <details>
       <summary>现在能买吗？</summary>
-      <p>还不能。当前只开放免费正文，这个页面用来验证是否真的有人需要实战交付包。确定开售后会在 GitHub 仓库和本页更新，首发渠道计划以抖音为主，淘宝和独立页面作为补充。在正式公告前请不要付款。</p>
+      <p id="sale-answer">还不能。可以先读免费正文，登记感兴趣的内容。</p>
     </details>
     <details>
       <summary>付费内容会公开吗？</summary>
-      <p>不会。公开仓库只放免费正文和基础示例；Java 线、生产级 capstone、扩展评测、部署清单和 review 材料放在私有交付仓库，买家通过平台或邀请获取。公开仓库已经发布的 MIT 代码不会被收回，也不会重复卖一遍。</p>
+      <p>不会。公开仓库只放免费正文和基础示例；Java 线、生产级 capstone、扩展评测、部署清单和 review 材料通过购买平台或版本化交付包提供。公开仓库已经发布的 MIT 代码不会被收回，也不会重复卖一遍。</p>
     </details>
     <details>
       <summary>付费版是“换个封面的 PDF”吗？</summary>
-      <p>不是。付费版的核心是私有交付仓库里的 Java 线、生产级 capstone、扩展评测、部署清单、更新和答疑。公开代码仍是 MIT，不靠保密收费。</p>
+      <p>不是。付费版的核心是交付包里的 Java 线、生产级 capstone、扩展评测、部署清单、更新和答疑。公开代码仍是 MIT，不靠保密收费。</p>
     </details>
     <details>
       <summary>Java 内容多吗？</summary>
@@ -293,13 +293,14 @@
   <div class="wrap">
     <div class="waitlist">
       <div>
-        <h2>还没开售，先读免费版</h2>
-        <p>如果这本书对你有用，去 GitHub 点个 Star 或 Watch。开售、勘误和更新都会在仓库里发。暂时不收集邮箱，也不收款。</p>
+        <h2>关注更新与反馈</h2>
+        <p>如果这本书对你有用，去 GitHub 点个 Star 或 Watch。勘误和更新都会在仓库里发。</p>
       </div>
       <div class="follow-actions">
         <a class="btn btn-primary" data-github href="https://github.com/zzx28885888/ai-learning-doc" target="_blank" rel="noopener">打开 GitHub 仓库</a>
-        <a class="btn btn-ghost" data-issues href="https://github.com/zzx28885888/ai-learning-doc/issues/new" target="_blank" rel="noopener">提反馈 / 说你想买</a>
-        <p class="form-msg">首发渠道计划以抖音为主，淘宝和独立页面作为补充；确定后会在仓库和本页公告。不要提前付款。</p>
+        <a class="btn btn-ghost" data-issues href="https://github.com/zzx28885888/ai-learning-doc/issues/new" target="_blank" rel="noopener">提交阅读反馈</a>
+        <a class="btn btn-ghost" data-interest href="https://github.com/zzx28885888/ai-learning-doc/issues/new?template=purchase-interest.md" target="_blank" rel="noopener">登记购买意向</a>
+        <p class="form-msg">GitHub Issue 公开可见，请勿填写联系方式、密钥或私人资料。登记无需付款。</p>
       </div>
     </div>
   </div>
@@ -313,7 +314,7 @@
   </div>
 </footer>
 
-<script src="config.js?v=20261208"></script>
-<script src="app.js?v=20261208"></script>
+<script src="config.js?v=20261215"></script>
+<script src="app.js?v=20261215"></script>
 </body>
 </html>

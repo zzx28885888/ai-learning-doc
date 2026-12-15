@@ -4,13 +4,27 @@
 
 具体文字不重要，重要的是：**请求发出去了，模型回话了。**
 
+## 已经有本地模型时
+
+[环境课](../../AI入门到实战-独立开发者版.md#local-ai)提供 Strata、Ollama 和 Docker 三条路线。在本目录运行 `python python/local_chat.py strata` 或 `python python/local_chat.py ollama`，只用 Python 标准库，不自动拉取模型。题目要求按每晚 600 元计算两晚上限，预期 1200 元。原有 Python 和 Java 示例仍使用 Ollama。
+
+| 本机进程环境变量 | 默认值 | 用途 |
+| --- | --- | --- |
+| `STRATA_BASE_URL` | 无，Strata 路线必填 | 当前实例公布的本机 HTTP 或 HTTPS 兼容地址，含 /v1 |
+| `STRATA_MODEL` | 无，Strata 路线必填 | 非空服务模型 ID，Qwen4 模型包名不一定等于 ID |
+| `STRATA_API_KEY` | 空 | 仅兼容服务要求 Bearer 认证时通过私有环境传入 |
+| `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | Ollama 原生地址，不附加 /v1 |
+| `CHAT_MODEL` | `qwen3:8b` | 已安装的 Ollama 对话模型完整标签 |
+
+两种地址均限本机回环，禁止在 URL 中附带凭据。脚本只读本次进程环境，改后重新运行即可，无后台、无配置文件加载、无需部署。下方步骤仅针对原有 Ollama 练习。
+
 ## 1. 确认 Ollama
 
 ```bash
 ollama list
 ```
 
-如果还没有模型：
+仅在缺少模型且确认需要时下载。权重可能占用数 GB，先核对模型页大小和 Ollama 存储目录。
 
 ```bash
 ollama pull qwen3:8b

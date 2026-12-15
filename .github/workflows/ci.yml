@@ -45,9 +45,13 @@ jobs:
 
       - name: Boundary and secret leak check
         run: |
-          if grep -rnE "ai-learning-doc-pro|sk-[A-Za-z0-9]{20,}" README.md PUBLISHING.md site examples capstone; then
-            echo "Found forbidden private repo reference or potential secret"
+          pattern='ai-learning-(doc-pro|mv)|sk-[A-Za-z0-9_-]{20,}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----'
+          if git grep -IlE "$pattern" -- .; then
+            echo "发现内部仓库引用或疑似密钥，请检查以上文件"
             exit 1
+          else
+            result=$?
+            if [ "$result" -ne 1 ]; then exit "$result"; fi
           fi
 
       - name: Compile example scripts

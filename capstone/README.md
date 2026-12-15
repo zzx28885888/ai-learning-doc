@@ -1,5 +1,7 @@
 # DocQA capstone
 
+有 PDF、Word、Excel 或 PPTX 练习附件时，先按[文档导入练习](../AI入门到实战-独立开发者版.md#framework-lab)在本地转换，核对来源和数字后再上传生成的 Markdown。服务端仍只接受 TXT 和 Markdown，无需给应用镜像安装解析库。
+
 一个能真正跑起来的“文档问答 MVP”骨架，用来把书里的 RAG、提示、API、鉴权、额度、部署串成一条线。
 
 它不是成品 SaaS。它的价值是：**你拿到手就能跑、能改、能上线，并且知道还缺什么。**
@@ -131,18 +133,13 @@ uvicorn app.main:app --reload --port 8081
 
 ## 5. Docker
 
-```bash
-docker build -t docqa .
-docker run --rm -p 8081:8000 -v docqa-data:/data --add-host=host.docker.internal:host-gateway docqa
-```
+从本目录执行。若要先练习网页和上传，按[环境课的 Docker 模拟路线](../AI入门到实战-独立开发者版.md#local-ai)运行，不需要模型。以下为真实 Ollama 路线，须先确认宿主机已有两种模型。镜像缺失或代码变化时运行 `docker build -t docqa .`，可能下载基础镜像和依赖。
 
-容器里访问宿主机 Ollama 时：
+~~~bash
+docker run --rm --pull=never -p 127.0.0.1:8082:8000 -v docqa-real-data:/data --add-host=host.docker.internal:host-gateway -e OLLAMA_BASE_URL=http://host.docker.internal:11434 -e CHAT_MODEL=qwen3:8b -e EMBED_MODEL=nomic-embed-text docqa
+~~~
 
-```bash
--e OLLAMA_BASE_URL=http://host.docker.internal:11434
-```
-
-Linux 上 `host.docker.internal` 需要 `--add-host=host.docker.internal:host-gateway`。
+两个标签换成实际已安装值。访问 http://127.0.0.1:8082/ 。[Docker Desktop 的宿主机地址](https://docs.docker.com/desktop/features/networking/networking-how-tos/)与容器内 localhost 不同。若服务只允许本机回环且容器不可达，优先用宿主机 Python 启动应用，勿直接暴露模型端口。此项目使用 Ollama 原生聊天和嵌入路径，仅修改地址无法切换为 Strata 兼容接口。模拟与真实向量分卷保存。
 
 ## 6. 环境变量
 

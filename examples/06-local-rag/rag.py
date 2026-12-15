@@ -51,7 +51,7 @@ def load_chunks(folder: Path) -> list[dict]:
         for para in paras:
             if len(buf) + len(para) > CHUNK_SIZE and buf:
                 chunks.append({"source": path.name, "text": buf})
-                buf = buf[-CHUNK_OVERLAP:] + "\n" + para
+                buf = (buf[-CHUNK_OVERLAP:] + "\n" if CHUNK_OVERLAP else "") + para
             else:
                 buf = (buf + "\n" + para).strip()
         if buf:

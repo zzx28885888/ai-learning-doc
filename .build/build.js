@@ -104,9 +104,9 @@ for (const g of groups) {
 const charCount = src.replace(/\s/g, '').length;
 const readMinutes = Math.max(1, Math.round(charCount / 300));
 const readHours = (readMinutes / 60).toFixed(1);
-const updated = '2026-12-03';
+const updated = '2026-12-15';
 const author = 'mch';
-const version = '1.1';
+const version = '1.2';
 
 const html = `<!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
@@ -585,7 +585,7 @@ img { max-width: 100%; border-radius: 10px; }
   pre code { color: #111; }
   code { background: #f0f0f0; color: #111; }
 }
-</style>
+${fs.readFileSync(path.join(__dirname, 'labs.css'), 'utf8')}</style>
 </head>
 <body>
 <div id="progress"></div>
@@ -641,6 +641,8 @@ ${body}
 
 <button id="backtop" title="回到顶部">↑</button>
 
+<script>
+${fs.readFileSync(path.join(__dirname, 'labs.js'), 'utf8')}</script>
 <script>
 (function () {
   'use strict';

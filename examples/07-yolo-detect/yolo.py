@@ -1,6 +1,6 @@
 """实验 7：YOLO 物体检测最小可跑版。
 
-用 ultralytics 预训练模型 + CPU fallback，不依赖 GPU。
+用 ultralytics 预训练模型 + 默认使用 CPU，不依赖 GPU。
 """
 
 import argparse
@@ -26,9 +26,9 @@ def load_model(model_path: str, device: str):
     return model
 
 
-def detect(model, image_path: str, threshold: float):
+def detect(model, image_path: str, threshold: float, device: str):
     """推理一张图片，返回检测结果。"""
-    results = model(image_path, device=YOLO_DEVICE, conf=threshold)
+    results = model(image_path, device=device, conf=threshold)
     return results
 
 
@@ -38,19 +38,12 @@ def print_results(results):
         boxes = result.boxes
         if len(boxes) == 0:
             print("未检测到物体")
-            return
+            continue
         for box in boxes:
             cls_id = int(box.cls.item())
             conf = float(box.conf.item())
             xy = box.xyxy[0].tolist()
-            # ultralytics 默认类别索引：0=person, 1=car, 2=cat, ...
-            # 这里用 COCO 类别名映射
-            class_names = ["person", "car", "cat", "dog", "backpack", "umbrella",
-                           "handbag", "bottle", "chair", "table", "airplane", "bus"]
-            if cls_id < len(class_names):
-                name = class_names[cls_id]
-            else:
-                name = f"class_{cls_id}"
+            name = result.names[cls_id]
             print(f"  {name}  置信度 {conf:.2f}  框 {xy}")
 
 
@@ -66,7 +59,7 @@ def main():
     model = load_model(args.model, args.device)
 
     print(f"推理图片：{args.image}")
-    results = detect(model, args.image, args.threshold)
+    results = detect(model, args.image, args.threshold, args.device)
 
     print("\n检测结果：")
     print_results(results)

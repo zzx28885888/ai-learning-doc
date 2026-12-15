@@ -16,7 +16,7 @@ import urllib.error
 import urllib.request
 
 DEFAULT_OLLAMA_URL = "http://localhost:11434"
-DEFAULT_CHAT_MODEL = "qwen3.6:35b-a3b-q4_K_M-8k"
+DEFAULT_CHAT_MODEL = "qwen3:8b"
 DEFAULT_EMBED_MODEL = "nomic-embed-text"
 
 
@@ -48,13 +48,15 @@ def fetch_ollama_models(base_url: str) -> list[str] | None:
     return models
 
 
-def check_model_match(label: str, target: str, installed: list[str]) -> None:
-    matched = any(name == target or name.startswith(f"{target}:") for name in installed)
+def check_model_match(label: str, target: str, installed: list[str]) -> bool:
+    expected = target if ":" in target.rsplit("/", 1)[-1] else target + ":latest"
+    matched = target in installed or expected in installed
     if matched:
         print(f"[OK]   {label} 已就绪：{target}")
     else:
         print(f"[WARN] 未找到 {label}：{target}")
         print(f"       可执行 `ollama pull {target}` 或通过环境变量覆盖。")
+    return matched
 
 
 def main() -> int:
@@ -66,11 +68,12 @@ def main() -> int:
     embed_model = os.getenv("EMBED_MODEL", DEFAULT_EMBED_MODEL)
 
     models = fetch_ollama_models(base_url)
-    if models is not None:
-        check_model_match("CHAT_MODEL", chat_model, models)
-        check_model_match("EMBED_MODEL", embed_model, models)
+    if models is None:
+        return 1
+    chat_ok = check_model_match("CHAT_MODEL", chat_model, models)
+    embed_ok = check_model_match("EMBED_MODEL", embed_model, models)
 
-    return 0 if py_ok else 1
+    return 0 if py_ok and chat_ok and embed_ok else 1
 
 
 if __name__ == "__main__":

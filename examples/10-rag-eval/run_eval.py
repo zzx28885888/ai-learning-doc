@@ -4,8 +4,6 @@ import json
 import os
 from pathlib import Path
 
-import numpy as np
-
 HERE = Path(__file__).resolve().parent
 RAG_PATH = HERE.parent / "06-local-rag" / "rag.py"
 
@@ -43,6 +41,7 @@ def evaluate(rows, chunks, vectors, rag, k: int, judge: bool) -> list[dict]:
         )
         hit = bool(source_hit and keyword_hit) if row["type"] == "answerable" else None
 
+        answer = None
         refusal = None
         if judge and row["type"] == "unanswerable":
             answer = rag.answer(row["question"], hits)
@@ -59,6 +58,7 @@ def evaluate(rows, chunks, vectors, rag, k: int, judge: bool) -> list[dict]:
                 "keyword_hit": keyword_hit,
                 "hit": hit,
                 "refusal": refusal,
+                "review_answer": answer,
             }
         )
     return results
@@ -110,6 +110,10 @@ def main() -> None:
     parser.add_argument("--judge", action="store_true", help="对无答案问题调用模型检查是否拒答")
     parser.add_argument("--out", default=str(HERE / "results.json"), help="结果 JSON")
     args = parser.parse_args()
+
+    if args.k < 1:
+        parser.error("k 必须是正整数")
+    import numpy as np
 
     rag = load_rag_module()
     docs_dir = Path(args.docs)

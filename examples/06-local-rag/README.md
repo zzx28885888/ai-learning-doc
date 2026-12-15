@@ -1,6 +1,14 @@
-# 实验 6：50 行做一个本地知识库
+# 实验 6：搭建一个本地知识库
+
+无需模型的路线见[差旅单实战](../../AI入门到实战-独立开发者版.md#framework-lab)。先用 `python context_lab.py` 观察追问、预算和权限，再按需安装 `requirements-docs.txt`，用 `python prepare_docs.py travel.xlsx` 核对附件。命令从本目录运行。
 
 目标：不依赖向量数据库，用 NumPy + Ollama embedding 手写一个最小 RAG，把“切块 → 向量化 → 检索 → 拼上下文 → 回答”每一步都摊开。
+
+### 选修：核对扫描件的阅读顺序
+
+在独立环境准备 Docling 后，执行 `python prepare_docs.py travel.pdf --docling`。首次安装和转换可能下载解析依赖、版面与表格权重，保存在虚拟环境和模型缓存中。普通文本和表格练习可跳过这一步。
+
+2026-12-15 用 Docling 2.159.0、RapidOCR 3.10.1 和 CPU 测了两页自制 PDF。第一页放正文「Travel policy 120 CNY per day」和两列表格「Taxi / 450」，第二页只放一张写着「Travel budget 1440 CNY」的图片。生成的 Markdown 包含 120、450 和 1440。请同时核对金额对应的项目、单位和词序。数字齐全仍可能发生词序错误，未核对前不要把结果当作报销依据。
 
 ## 1. 准备
 
@@ -67,7 +75,7 @@ python rag.py -q "服务器迁移窗口是什么时候？" --docs docs --k 3
 
 ## 5. 中文场景的注意点
 
-`nomic-embed-text` 主要面向英文，中文检索不一定好。做中文 RAG 时优先换：
+检索不理想时先检查预期文档是否已加载、关键句是否被切开。再固定题集与切块，选择已准备好的模型重新编码并对比，例如：
 
 - `bge-m3`
 - `qwen3-embedding`（如果你本地有这个 tag）
@@ -95,5 +103,5 @@ $env:EMBED_MODEL="bge-m3"
 | `embedding 返回为空` | 模型名不对或模型不支持 embedding | `ollama list` 确认 tag |
 | 404 | 用了旧版 `/api/embeddings` 且模型不兼容 | 代码已优先 `/api/embed` 并自动回退 |
 | 回答“资料中未找到” | 检索没召回 | 调大 `--k`，调小 `CHUNK_SIZE`，或换 embedding 模型 |
-| 中文效果差 | `nomic-embed-text` 不擅长中文 | 换 `bge-m3` |
+| 中文效果差 | 文档、切块或模型不匹配 | 按实验 10 逐项对照 |
 | 第一次很慢 | 模型首次加载 | 正常，后续会快 |

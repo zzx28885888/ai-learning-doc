@@ -5,8 +5,6 @@ import operator
 import os
 from pathlib import Path
 
-import requests
-
 OLLAMA = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
 MODEL = os.getenv("CHAT_MODEL", "qwen3:8b")
 MAX_STEPS = int(os.getenv("MAX_STEPS", "6"))
@@ -84,6 +82,8 @@ SYSTEM = """你是一个会使用工具的助手。
 
 
 def ask_model(messages: list[dict]) -> str:
+    import requests
+
     r = requests.post(
         f"{OLLAMA}/api/chat",
         json={

@@ -1,6 +1,14 @@
 # 实验 8：一个能查天气、算数、写文件的 Agent
 
-目标：用不到 150 行代码理解 Agent 的核心循环——模型输出动作、程序执行工具、结果回喂模型、直到给出最终答案。
+回放之后可做[框架对照](../../AI入门到实战-独立开发者版.md#framework-lab)。按附录安装选修依赖后，在本目录执行 `python typed_budget.py` 与 `python budget_graph.py`。两者都不访问模型。真实模型对照由实验 00 单独提供。
+
+目标：理解 Agent 的核心循环——模型输出动作、程序执行工具、结果回喂模型、直到给出最终答案。
+
+## 先做离线回放
+
+从仓库根目录运行 `python examples/08-tool-agent/replay.py`，默认依次回放六个场景。可在命令末尾指定 approve、decline、false-report、revise、retry 或 limit，只运行其中一个。需要 Python 3.10 及以上，无需安装依赖。脚本用预设动作替代模型应答，在独立临时目录内核对文件，结束后自动清理。回放固定最多四步，不使用下方的模型服务和输出目录。
+
+先比较 decline 与 false-report，再比较 approve 与 revise。请把用户决定、工具结果、文件内容和最终答复分栏记录。false-report 成功复现错误声明时脚本正常退出，不能把它算成助手准确作答。详见[实验解析](../../AI入门到实战-独立开发者版.md#agent-replay)。
 
 ## 1. 准备
 

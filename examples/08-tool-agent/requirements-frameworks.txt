@@ -1,0 +1,2 @@
+pydantic-ai-slim==2.81.0
+langgraph==1.3.3
