@@ -1,5 +1,11 @@
 # 实验 8：一个能查天气、算数、写文件的 Agent
 
+## 它说保存了，拿什么证明？
+
+在本目录依次运行 `python replay.py approve`、`python replay.py false-report`、`python replay.py revise`。先猜三个场景结束时临时文件的内容，再看终端核对结果。
+
+预期依次是 1440 元、不存在、1440 元。最后一次只批准了第一笔，改为 1500 元时被拒绝。临时目录退出后会清理，验收看回放内的核对结果。
+
 回放之后可做[框架对照](../../AI入门到实战-独立开发者版.md#framework-lab)。按附录安装选修依赖后，在本目录执行 `python typed_budget.py` 与 `python budget_graph.py`。两者都不访问模型。真实模型对照由实验 00 单独提供。
 
 目标：理解 Agent 的核心循环——模型输出动作、程序执行工具、结果回喂模型、直到给出最终答案。

@@ -1,4 +1,6 @@
 import argparse
+import math
+from decimal import Decimal
 
 
 def calculate(
@@ -11,12 +13,15 @@ def calculate(
     cac: float,
     churn: float,
 ) -> dict:
-    variable_cost = model_cost + infra_cost + payment_cost + free_cost
-    gross_profit = price - variable_cost
+    # 先按十进制核算，避免刚好覆盖成本时因浮点误差多算一人。
+    costs = sum(Decimal(str(value)) for value in (model_cost, infra_cost, payment_cost, free_cost))
+    contribution = Decimal(str(price)) - costs
+    variable_cost = float(costs)
+    gross_profit = float(contribution)
     gross_margin = gross_profit / price if price else 0
     ltv = gross_profit / churn if churn else float("inf")
     payback_months = cac / gross_profit if gross_profit > 0 else float("inf")
-    breakeven_users = fixed_cost / gross_profit if gross_profit > 0 else float("inf")
+    breakeven_users = math.ceil(Decimal(str(fixed_cost)) / contribution) if contribution > 0 else float("inf")
     return {
         "variable_cost": variable_cost,
         "gross_profit": gross_profit,
@@ -53,8 +58,8 @@ def main() -> None:
 
     print(f"定价：{args.price:.2f} 元/月")
     print(f"单用户可变成本：{r['variable_cost']:.2f} 元/月")
-    print(f"单用户毛利：{r['gross_profit']:.2f} 元/月")
-    print(f"毛利率：{r['gross_margin']:.1%}")
+    print(f"单用户贡献：{r['gross_profit']:.2f} 元/月")
+    print(f"贡献率：{r['gross_margin']:.1%}")
     print(f"LTV：{r['ltv']:.2f} 元")
     print(f"LTV / CAC：{r['ltv_cac']:.2f}")
     print(f"回本周期：{r['payback_months']:.1f} 个月")
@@ -73,7 +78,7 @@ def main() -> None:
             args.churn,
         )
         status = "仍为正" if r2["gross_profit"] > 0 else "已亏损"
-        print(f"- 模型成本 × {multiple:.1f}：毛利 {r2['gross_profit']:.2f} 元/月，{status}")
+        print(f"- 模型成本 × {multiple:.1f}：贡献 {r2['gross_profit']:.2f} 元/月，{status}")
 
 
 if __name__ == "__main__":
