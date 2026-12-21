@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>购买 · AI 入门到实战 · 独立开发者版</title>
+<meta name="description" content="购买《AI 入门到实战》实战交付包与专业版：微信收款码付款，QQ 群领取交付包，12 个月更新与答疑。">
+<meta name="author" content="mch">
+<link rel="icon" href="favicon.svg?v=20261221" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=20261221">
+<style>
+  .qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 24px; }
+  .qr-box { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; text-align: center; }
+  .qr-box img { width: 220px; height: 220px; object-fit: contain; display: block; margin: 0 auto 12px; }
+  .qr-box h3 { margin: 0 0 6px; }
+  .qr-box p { margin: 0; color: var(--muted); font-size: 14px; }
+  .qr-ph { display: none; width: 220px; height: 220px; margin: 0 auto 12px; border: 1px dashed var(--line); border-radius: 8px; align-items: center; justify-content: center; color: var(--muted); font-size: 13px; text-align: center; padding: 0 12px; }
+  .steps { margin: 16px 0 0; padding-left: 20px; color: var(--muted); }
+  .steps li { margin: 6px 0; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <div class="brand">AI 入门到实战<span> · 独立开发者版</span></div>
+    <div class="nav-links">
+      <a href="index.html">返回落地页</a>
+      <a class="nav-cta" data-github href="https://github.com/zzx28885888/ai-learning-doc" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" style="padding-bottom:24px">
+  <div class="wrap">
+    <div class="eyebrow">开售中 · 2026-12-21 起</div>
+    <h1>购买<em>交付包</em></h1>
+    <p class="lead">两档都包含完整免费正文。付费买的是交付、更新、答疑和 Java 线，不是把书锁起来。</p>
+  </div>
+</header>
+
+<main>
+<section id="plans" style="padding-top:0">
+  <div class="wrap">
+    <div class="pricing">
+      <div class="plan">
+        <h3>实战交付包</h3>
+        <div class="price">¥69</div>
+        <p class="desc">适合想少踩坑、直接动手的人。</p>
+        <ul>
+          <li>版本化交付包（ZIP）</li>
+          <li>扩展评测：50–100 条 + 对比结果</li>
+          <li>生产级 capstone：数据库、异步、鉴权、额度</li>
+          <li>部署与上线检查清单</li>
+          <li>12 个月更新与勘误</li>
+          <li>QQ 群集中答疑</li>
+        </ul>
+      </div>
+      <div class="plan featured">
+        <div class="badge">含一对一</div>
+        <h3>专业版</h3>
+        <div class="price">¥129</div>
+        <p class="desc">适合要把 AI 接进现有系统的人。</p>
+        <ul>
+          <li>实战交付包全部内容</li>
+          <li>Java 并行线示例与测试</li>
+          <li>1 次代码 / 架构 review（微信好友一对一）</li>
+          <li>优先答疑</li>
+        </ul>
+      </div>
+    </div>
+    <p class="price-note">价格以本页为准；如调整，以落地页 config.js 同步后的公告为准。购买后 7 天内不满意可原路全额退款。</p>
+  </div>
+</section>
+<section id="pay" style="background:#fffefb;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>扫码付款，进群领取</h2>
+      <p>付款走微信个人收款码；交付、更新和答疑在 QQ 群或微信群。不用 QQ 的买家可加微信好友或直接进微信群。</p>
+    </div>
+    <!-- ▼▼ 二维码上传处：把下面三张图换成你自己的码即可，文件名固定、不用改任何代码。
+         wechat-pay-qr.png  → 微信收款码（长期有效，想换就换）
+         qq-group-qr.png    → QQ 群二维码（定期换是好习惯）
+         wechat-group-qr.png→ 微信群二维码（约 7 天过期，记得勤换；过期兜底=让买家加微信好友拉进群）
+         图没放时页面显示"待放置"占位框，不影响上线。 -->
+    <div class="qr-grid">
+      <div class="qr-box">
+        <img src="assets/wechat-pay-qr.png" alt="微信收款码" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="qr-ph">收款码待放置<br>site/assets/wechat-pay-qr.png</div>
+        <h3>微信收款码</h3>
+        <p>实战交付包 ¥69 · 专业版 ¥129<br>付款后备注昵称和档位</p>
+      </div>
+      <div class="qr-box">
+        <img src="assets/qq-group-qr.png" alt="QQ 群二维码" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="qr-ph">群二维码待放置<br>site/assets/qq-group-qr.png</div>
+        <h3>QQ 群</h3>
+        <p>免费加入，付款后在群里领交付包<br>更新传群文件，群公告通知</p>
+      </div>
+      <div class="qr-box">
+        <img src="assets/wechat-group-qr.png" alt="微信群二维码" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="qr-ph">群二维码待放置<br>site/assets/wechat-group-qr.png</div>
+        <h3>微信群</h3>
+        <p>不用 QQ 的买家进微信群<br>领交付包、看更新和答疑</p>
+      </div>
+    </div>
+    <ol class="steps">
+      <li>扫微信收款码付款，备注昵称和档位（实战交付包 / 专业版）。</li>
+      <li>扫 QQ 群码或微信群码免费进群，或在群里报号由群主邀请。</li>
+      <li>从群文件下载对应版本的交付包 ZIP；更新看群公告。</li>
+      <li>专业版的 review 和优先答疑加微信好友一对一。</li>
+    </ol>
+  </div>
+</section>
+
+<section id="buy-faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>购买常见问</h2>
+    </div>
+    <details open>
+      <summary>付完款怎么领？</summary>
+      <p>进群后从群文件下载对应版本 ZIP。没 QQ 的买家加微信好友，直接发送交付包。</p>
+    </details>
+    <details>
+      <summary>更新怎么给？</summary>
+      <p>12 个月更新与勘误：新版本传群文件并在群公告通知；微信好友可回复“更新”索取。</p>
+    </details>
+    <details>
+      <summary>退款规则？</summary>
+      <p>购买后 7 天内不满意，原路全额退款。退款后请停止使用并删除副本。</p>
+    </details>
+    <details>
+      <summary>能开发票吗？</summary>
+      <p>当前为个人收款，不开票。介意请先在群里或微信说明，再决定购买。</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 mch · 文字 <a href="https://github.com/zzx28885888/ai-learning-doc/blob/master/LICENSE" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · 代码 <a href="https://github.com/zzx28885888/ai-learning-doc/blob/master/LICENSE-CODE" target="_blank" rel="noopener">MIT</a></div>
+    <div><a href="index.html">返回落地页</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

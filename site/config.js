@@ -13,12 +13,12 @@ window.SITE_CONFIG = {
   issuesUrl: "https://github.com/zzx28885888/ai-learning-doc/issues/new",
 
   // 北京时间到达开售日后，各档须同时配置 HTTPS 地址和正式售价（元）。
-  launchDate: null,
+  launchDate: "2026-12-21",
   paused: false,
-  buyUrl: "",
-  price: null,
-  proBuyUrl: "",
-  proPrice: null,
+  buyUrl: "https://zzx28885888.github.io/ai-learning-doc/site/buy.html",
+  price: 69,
+  proBuyUrl: "https://zzx28885888.github.io/ai-learning-doc/site/buy.html",
+  proPrice: 129,
 
   // 早鸟优惠仅用于实战交付包。
   earlyBirdPrice: null,
