@@ -17,6 +17,11 @@
   .qr-ph { display: none; width: 220px; height: 220px; margin: 0 auto 12px; border: 1px dashed var(--line); border-radius: 8px; align-items: center; justify-content: center; color: var(--muted); font-size: 13px; text-align: center; padding: 0 12px; }
   .steps { margin: 16px 0 0; padding-left: 20px; color: var(--muted); }
   .steps li { margin: 6px 0; }
+  .plan { cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+  .plan:hover { border-color: var(--accent); }
+  .plan.selected { border: 2px solid var(--accent); background: var(--accent-soft); }
+  .plan-hint { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+  .plan-hint strong { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -43,7 +48,7 @@
 <section id="plans" style="padding-top:0">
   <div class="wrap">
     <div class="pricing">
-      <div class="plan">
+      <div class="plan" data-plan="practice" tabindex="0" aria-pressed="false">
         <h3>实战交付包</h3>
         <div class="price">¥69</div>
         <p class="desc">适合想少踩坑、直接动手的人。</p>
@@ -56,7 +61,7 @@
           <li>QQ 群集中答疑</li>
         </ul>
       </div>
-      <div class="plan featured">
+      <div class="plan featured" data-plan="pro" tabindex="0" aria-pressed="false">
         <div class="badge">含一对一</div>
         <h3>专业版</h3>
         <div class="price">¥129</div>
@@ -78,6 +83,7 @@
       <h2>扫码付款，进群领取</h2>
       <p>付款走微信个人收款码；交付、更新和答疑在 QQ 群或微信群。不用 QQ 的买家可加微信好友或直接进微信群。</p>
     </div>
+    <p class="plan-hint" id="plan-hint">当前选择：<strong>实战交付包 ¥69</strong>，付款备注写「实战交付包」。</p>
     <!-- ▼▼ 二维码上传处：把下面三张图换成你自己的码即可，文件名固定、不用改任何代码。
          wechat-pay-qr.png  → 微信收款码（长期有效，想换就换）
          qq-group-qr.png    → QQ 群二维码（定期换是好习惯）
@@ -143,6 +149,35 @@
     <div><a href="index.html">返回落地页</a></div>
   </div>
 </footer>
+
+<script>
+(function () {
+  var labels = {
+    practice: { name: "实战交付包", price: "¥69" },
+    pro: { name: "专业版", price: "¥129" }
+  };
+  var hint = document.getElementById("plan-hint");
+  function select(tier) {
+    document.querySelectorAll(".plan").forEach(function (el) {
+      var on = el.getAttribute("data-plan") === tier;
+      el.classList.toggle("selected", on);
+      el.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var l = labels[tier] || labels.practice;
+    if (hint) {
+      hint.innerHTML = "当前选择：<strong>" + l.name + " " + l.price + "</strong>，付款备注写「" + l.name + "」。";
+    }
+  }
+  document.querySelectorAll(".plan").forEach(function (el) {
+    el.addEventListener("click", function () { select(el.getAttribute("data-plan")); });
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(el.getAttribute("data-plan")); }
+    });
+  });
+  var requested = new URLSearchParams(location.search).get("plan");
+  select(requested === "pro" ? "pro" : "practice");
+})();
+</script>
 
 </body>
 </html>

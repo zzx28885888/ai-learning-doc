@@ -56,6 +56,7 @@
     try {
       const link = new URL(url);
       if (link.protocol !== "https:" || link.username || link.password) return false;
+      link.searchParams.set("plan", tier);
       const button = byId(tier + "-buy");
       button.href = link.href;
       button.target = "_blank";
