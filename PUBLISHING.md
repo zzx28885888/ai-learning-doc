@@ -4,7 +4,7 @@
 
 - **免费正文**：完整 14 章 + 6 附录，公开阅读，不删章。
 - **基础代码**：`examples/` 和 `capstone/` 公开，代码 MIT。
-- **付费内容**：分「实战交付包」和「专业版」两档，Java 线、生产级 capstone、扩展评测、部署清单、更新和答疑放在私有交付仓库。
+- **付费内容**：实战交付包和专业版通过单独的商业许可提供。
 
 开售状态和价格以落地页为准。购买页使用微信收款。
 
@@ -20,29 +20,13 @@ Check the landing page for availability and pricing. The purchase page accepts p
 - 文字：CC BY-NC-SA 4.0。
 - 代码：MIT。
 - 包含：完整正文、基础示例、基础 capstone、20 条 RAG 评测基线。
-- 不包含：Java 并行线、生产级 capstone、扩展评测、部署清单、更新、答疑。
 - 承诺：免费许可长期有效，不因收费版发布而收回。
 
 ## 2. 付费版边界
 
-两档付费版都包含免费正文，不重复卖免费内容。
+两档权益、售价与当前购买状态以[交付包购买页](https://zzx28885888.github.io/ai-learning-doc/site/buy.html)为准。核对订单后，通过 QQ 或微信私聊发送所购档位的 ZIP。
 
-| 档位 | 内容 | 价格入口 |
-| --- | --- | --- |
-| 实战交付包 | 版本化交付包、扩展评测（50–100 条）、生产级 capstone、部署清单、12 个月更新、集中答疑 | 落地页 |
-| 专业版 | 实战交付包 + Java 并行线 + 1 次代码 / 架构 review + 优先答疑 | 落地页 |
-
-具体交付物：
-
-- 扩展评测：更多问题、embedding / chunk / k 对比、延迟和成本。
-- 生产级 capstone：数据库、异步、鉴权、额度、支付、可观测性。
-- 部署与上线检查清单。
-- 12 个月更新与集中答疑。
-- 专业版额外的 Java 并行线（Spring AI / LangChain4j）和一次 review。
-
-核对订单后，通过 QQ 或微信私聊发送所购档位的 ZIP。
-
-After verifying the order, the ZIP for the purchased tier is sent privately via QQ or WeChat.
+See the [purchase page](https://zzx28885888.github.io/ai-learning-doc/site/buy.html) for each edition’s benefits, price, and current availability. After order verification, the ZIP for the purchased edition is sent privately via QQ or WeChat.
 
 ## 3. 许可
 
@@ -61,9 +45,6 @@ After verifying the order, the ZIP for the purchased tier is sent privately via 
 - [x] 落地页与 GitHub Pages。
 - [x] 公开仓库与私有交付仓库分开。
 - 两档网页开售状态以落地页为准，由 `site/config.js` 控制。
-- [ ] Java 并行线。
-- [ ] 生产级 capstone。
-- [ ] 扩展评测。
 - [ ] 封面 / PDF / 视频。
 
 ## 5. 不做什么

@@ -50,6 +50,12 @@ A practical guide for Python and Java developers with programming experience. Th
 - 打印 / 导出 PDF
 - 手机端自适应
 
+### 先做一个离线实验 / Try an offline lab
+
+打开[离线检索实验](https://zzx28885888.github.io/ai-learning-doc/AI入门到实战-独立开发者版.html#offline-lab)，对比两轮检索，核对一次错误报价和一次合理拒答。接着用 [Agent 离线回放](https://zzx28885888.github.io/ai-learning-doc/AI入门到实战-独立开发者版.html#agent-replay)核对六种工具执行结果。两个演示都可以直接在浏览器里完成。
+
+Open the [offline retrieval lab](https://zzx28885888.github.io/ai-learning-doc/AI入门到实战-独立开发者版.html#offline-lab), compare two retrieval runs, and check an incorrect quote and a justified refusal. Then use the [offline agent replay](https://zzx28885888.github.io/ai-learning-doc/AI入门到实战-独立开发者版.html#agent-replay) to review six tool outcomes. Both demos run directly in your browser.
+
 ### 编辑
 
 用 VS Code、Typora、Obsidian 或任意 Markdown 编辑器打开：
@@ -105,21 +111,13 @@ npm run serve
 
 新增[框架实战课](AI入门到实战-独立开发者版.md#framework-lab)，用一张差旅单练习附件转换、上下文选择、Pydantic AI 和 LangGraph。主线不需要模型。
 
-没有模型也能从[离线检索实验](AI入门到实战-独立开发者版.md#offline-lab)开始。用 Python 标准库对比两轮检索，核对一次错误报价和一次合理拒答。接着做[Agent 离线回放](AI入门到实战-独立开发者版.md#agent-replay)，核对六种工具执行结果。需要本地模型的实验另有环境说明。
-
 ## 免费正文与实战交付包
 
 本书正文是**免费正文**，完整 14 章 + 6 附录，不删章；文字采用 CC BY-NC-SA 4.0，代码采用 MIT。
 
-三档都包含同一本完整正文，区别在交付物：
+免费内容还包括 13 个实验目录、基础 DocQA 和 20 条 RAG 评测。实战交付包与专业版按商业许可独立提供，权益、售价和开售状态见[交付包购买页](https://zzx28885888.github.io/ai-learning-doc/site/buy.html)。发布规则见 [PUBLISHING.md](PUBLISHING.md)。
 
-| 档位 | 内容 | 价格入口 |
-| --- | --- | --- |
-| 免费正文 | 完整正文、13 个实验目录、基础 DocQA capstone、20 条 RAG 评测基线 | ¥0 |
-| 实战交付包 | 版本化交付包、扩展评测（50–100 条）、生产级 capstone、部署清单、12 个月更新、集中答疑 | 落地页 |
-| 专业版 | 实战交付包 + Java 并行线 + 1 次代码 / 架构 review + 优先答疑 | 落地页 |
-
-付费内容不放在这个公开仓库，也不重复卖已经公开的 MIT 代码；它按商业许可独立提供。免费版不会收回。具体边界见 `PUBLISHING.md`。
+The free materials also include 13 lab directories, a basic DocQA project, and 20 RAG evaluation cases. The Practice and Professional editions are available separately under a commercial license. See the [purchase page](https://zzx28885888.github.io/ai-learning-doc/site/buy.html) for benefits, prices, and availability, and [PUBLISHING.md](PUBLISHING.md) for the publishing rules.
 
 ## 版权与许可
 
