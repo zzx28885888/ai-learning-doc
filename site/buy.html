@@ -38,7 +38,7 @@
 
 <header class="hero" style="padding-bottom:24px">
   <div class="wrap">
-    <div class="eyebrow">开售中 · 2026-12-21 起</div>
+    <div class="eyebrow" id="purchase-status" aria-live="polite">购买暂不可用，请勿付款。</div>
     <h1>购买<em>交付包</em></h1>
     <p class="lead">两档都包含完整免费正文。付费买的是交付、更新、答疑和 Java 线，不是把书锁起来。</p>
   </div>
@@ -50,7 +50,7 @@
     <div class="pricing">
       <div class="plan" data-plan="practice" tabindex="0" aria-pressed="false">
         <h3>实战交付包</h3>
-        <div class="price">¥69</div>
+        <div class="price">价格待定</div>
         <p class="desc">适合想少踩坑、直接动手的人。</p>
         <ul>
           <li>版本化交付包（ZIP）</li>
@@ -64,7 +64,7 @@
       <div class="plan featured" data-plan="pro" tabindex="0" aria-pressed="false">
         <div class="badge">含一对一</div>
         <h3>专业版</h3>
-        <div class="price">¥129</div>
+        <div class="price">价格待定</div>
         <p class="desc">适合要把 AI 接进现有系统的人。</p>
         <ul>
           <li>实战交付包全部内容</li>
@@ -74,16 +74,16 @@
         </ul>
       </div>
     </div>
-    <p class="price-note">价格以本页为准；如调整，以落地页 config.js 同步后的公告为准。购买后 7 天内不满意可原路全额退款。</p>
+    <p class="price-note">购买后 7 天内不满意可原路全额退款。</p>
   </div>
 </section>
-<section id="pay" style="background:#fffefb;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<section id="pay" hidden style="background:#fffefb;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   <div class="wrap">
     <div class="section-head">
       <h2>扫码付款，按订单私发</h2>
       <p>使用微信个人收款码付款。订单核对后，通过 QQ 或微信私聊发送所购档位的 ZIP。QQ群和微信群仅用于更新通知和答疑。</p>
     </div>
-    <p class="plan-hint" id="plan-hint">当前选择：<strong>实战交付包 ¥69</strong>，付款备注写「实战交付包」。</p>
+    <p class="plan-hint" id="plan-hint"></p>
     <!-- ▼▼ 二维码上传处：把下面三张图换成你自己的码即可，文件名固定、不用改任何代码。
          wechat-pay-qr.png  → 微信收款码（长期有效，想换就换）
          qq-group-qr.png    → QQ 群二维码（定期换是好习惯）
@@ -91,10 +91,10 @@
          图没放时页面显示"待放置"占位框，不影响上线。 -->
     <div class="qr-grid">
       <div class="qr-box">
-        <img src="assets/wechat-pay-qr.png" alt="微信收款码" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img id="payment-code" alt="微信收款码" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="qr-ph">收款码待放置<br>site/assets/wechat-pay-qr.png</div>
         <h3>微信收款码</h3>
-        <p>实战交付包 ¥69 · 专业版 ¥129<br>付款后备注昵称和档位</p>
+        <p>付款时备注昵称和档位</p>
       </div>
       <div class="qr-box">
         <img src="assets/qq-group-qr.png" alt="QQ 群二维码" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
@@ -150,32 +150,59 @@
   </div>
 </footer>
 
+<script src="config.js?v=20261223"></script>
 <script>
 (function () {
-  var labels = {
-    practice: { name: "实战交付包", price: "¥69" },
-    pro: { name: "专业版", price: "¥129" }
-  };
-  var hint = document.getElementById("plan-hint");
+  if (typeof getSiteSale !== "function") return;
+  const sale = getSiteSale(window.SITE_CONFIG || {});
+  const cards = document.querySelectorAll("[data-plan]");
+  const status = document.getElementById("purchase-status");
+  const pay = document.getElementById("pay");
+  const code = document.getElementById("payment-code");
+  const hint = document.getElementById("plan-hint");
+
   function select(tier) {
-    document.querySelectorAll(".plan").forEach(function (el) {
-      var on = el.getAttribute("data-plan") === tier;
-      el.classList.toggle("selected", on);
-      el.setAttribute("aria-pressed", on ? "true" : "false");
+    const plan = sale.plans[tier];
+    cards.forEach(card => {
+      const on = card.dataset.plan === tier;
+      card.classList.toggle("selected", on);
+      card.setAttribute("aria-pressed", String(on));
     });
-    var l = labels[tier] || labels.practice;
-    if (hint) {
-      hint.innerHTML = "当前选择：<strong>" + l.name + " " + l.price + "</strong>，付款备注写「" + l.name + "」。";
+    status.textContent = !plan.href && Object.values(sale.plans).some(item => item.href)
+      ? plan.name + "暂未开售，请选择已开售的档位。" : sale.status;
+
+    if (!plan.href) {
+      pay.hidden = true;
+      code.removeAttribute("src");
+      hint.textContent = "";
+      return;
     }
+
+    const selected = document.createElement("strong");
+    selected.textContent = plan.name + " ¥" + plan.price;
+    hint.replaceChildren("当前选择：", selected, "，付款备注写「" + plan.name + "」。");
+    code.src = "assets/wechat-pay-qr.png";
+    pay.hidden = false;
   }
-  document.querySelectorAll(".plan").forEach(function (el) {
-    el.addEventListener("click", function () { select(el.getAttribute("data-plan")); });
-    el.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(el.getAttribute("data-plan")); }
+
+  cards.forEach(card => {
+    const tier = card.dataset.plan;
+    const plan = sale.plans[tier];
+    const label = document.createElement("small");
+    label.textContent = plan.priceLabel;
+    card.querySelector(".price").replaceChildren(plan.price === null ? "价格待定" : "¥" + plan.price + " ", label);
+    card.setAttribute("role", "button");
+    card.addEventListener("click", () => select(tier));
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        select(tier);
+      }
     });
   });
-  var requested = new URLSearchParams(location.search).get("plan");
-  select(requested === "pro" ? "pro" : "practice");
+  const requested = new URLSearchParams(location.search).get("plan");
+  select(requested === "practice" || requested === "pro" ? requested
+    : !sale.plans.practice.href && sale.plans.pro.href ? "pro" : "practice");
 })();
 </script>
 

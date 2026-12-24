@@ -1,3 +1,12 @@
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
+from threading import Barrier
+
+from fastapi.testclient import TestClient
+
+from app import db, main, rag
+
+
 DOC = """# 差旅报销政策
 
 ## 住宿
@@ -103,3 +112,60 @@ def test_rejects_unsupported_file_type(client, account):
     )
     assert resp.status_code == 415
     assert resp.json()["detail"]["code"] == "unsupported_type"
+
+
+def test_documents_are_isolated_between_accounts(client, account):
+    other = client.post("/v1/signup", json={"email": "isolated@example.com"})
+    assert other.status_code == 201
+    headers = {"Authorization": f"Bearer {other.json()['api_key']}"}
+    assert client.post(
+        "/v1/documents", headers=account["headers"], files={"file": ("policy.md", DOC)}
+    ).status_code == 201
+    assert client.get("/v1/documents", headers=headers).json() == {"items": []}
+    assert client.post("/v1/ask", headers=headers, json={"question": "住宿上限？"}).status_code == 409
+
+
+def test_concurrent_requests_reserve_at_most_one_remaining_query(client, account, monkeypatch):
+    monkeypatch.setattr(main, "settings", replace(main.settings, free_queries=1))
+    assert client.post(
+        "/v1/documents", headers=account["headers"], files={"file": ("policy.md", DOC)}
+    ).status_code == 201
+    start = Barrier(4)
+
+    def ask():
+        start.wait(timeout=5)
+        return client.post("/v1/ask", headers=account["headers"], json={"question": "住宿上限？"})
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        responses = [pool.submit(ask) for _ in range(4)]
+        assert sorted(response.result().status_code for response in responses) == [200, 402, 402, 402]
+    assert client.get("/v1/me", headers=account["headers"]).json()["queries_used"] == 1
+
+
+def test_failed_model_releases_quota(client, account, monkeypatch):
+    assert client.post(
+        "/v1/documents", headers=account["headers"], files={"file": ("policy.md", DOC)}
+    ).status_code == 201
+
+    def fail(*args):
+        raise RuntimeError("模拟模型失败")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(rag, "answer", fail)
+        response = TestClient(main.app, raise_server_exceptions=False).post(
+            "/v1/ask", headers=account["headers"], json={"question": "住宿上限？"}
+        )
+    assert response.status_code == 500
+    user = client.get("/v1/me", headers=account["headers"]).json()
+    assert user["queries_used"] == 0
+    with db.connect() as conn:
+        assert conn.execute("SELECT COUNT(*) FROM usage_log WHERE user_id = ?", (user["id"],)).fetchone()[0] == 0
+    assert client.post("/v1/ask", headers=account["headers"], json={"question": "住宿上限？"}).status_code == 200
+
+
+def test_signup_can_be_disabled_without_revoking_existing_keys(client, account, monkeypatch):
+    monkeypatch.setattr(main, "settings", replace(main.settings, allow_signup=False))
+    response = client.post("/v1/signup", json={"email": "closed@example.com"})
+    assert response.status_code == 403
+    assert response.json()["detail"]["code"] == "signup_disabled"
+    assert client.get("/v1/me", headers=account["headers"]).status_code == 200

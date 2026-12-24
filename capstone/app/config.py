@@ -14,6 +14,7 @@ class Settings:
     free_queries: int
     max_upload_bytes: int
     fake_llm: bool
+    allow_signup: bool
 
 
 def load_settings() -> Settings:
@@ -25,6 +26,7 @@ def load_settings() -> Settings:
         free_queries=int(os.getenv("FREE_QUERIES", "50")),
         max_upload_bytes=int(os.getenv("MAX_UPLOAD_BYTES", str(1024 * 1024))),
         fake_llm=os.getenv("FAKE_LLM", "0") == "1",
+        allow_signup=os.getenv("ALLOW_SIGNUP", "1") == "1",
     )
 
 

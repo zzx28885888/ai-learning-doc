@@ -21,6 +21,27 @@ python examples/10-rag-eval/offline_search.py --id q15 --k 4
 
 **跑完再核对**　当前离线样例中，Hit@2 为 16/17，漏掉 q15。Hit@4 为 17/17，漏题列表为空。另有 3 道无答案题未评分。下文向量基线采用不同的检索方式，不能拿两个成绩直接比较模型优劣。
 
+## 用同一批题评测 DocQA
+
+从仓库根目录运行。使用已经安装 Capstone 依赖的 Python 环境和已有 Ollama 模型。脚本直接调用 Capstone 的切块、嵌入、检索与回答函数，无需启动 DocQA Web 服务。配置沿用 `OLLAMA_BASE_URL`、`EMBED_MODEL`、`CHAT_MODEL`。
+
+用 Strata 里的 Qwen4 回答时，按[实验 00](../00-hello-llm/README.md)设置服务实际公布的 `STRATA_BASE_URL` 和 `STRATA_MODEL`，运行时加 `--chat-provider strata`。这保留 DocQA 的提示和检索，嵌入仍需 `OLLAMA_BASE_URL` 对应的服务和 `EMBED_MODEL`。只有 Strata 聊天服务时，本轮完整评测显示未测。
+
+```bash
+python examples/10-rag-eval/docqa_eval.py --k 4 --out docqa-review.json
+python examples/10-rag-eval/docqa_eval.py --review docqa-review.json
+```
+
+第一条命令输出逐题报告，记录参考证据、命中块全文、模型原答与引用编号。第二条命令在人工填写报告后重新汇总。输出文件必须不存在，可用不同文件名保留各轮记录。脚本不会自动下载或启动模型；模型不可用、调用失败或尚未复核的项目留空。分母始终是 17 道有答案题或 3 道无答案题，有空项时显示已通过、失败及待测数，最终比率留空。
+
+| 指标 | 判分 |
+| --- | --- |
+| 同段证据命中 | 前 k 块里至少有一个块来自预期文档，且包含该题的全部参考证据短语。17 题，自动判分。 |
+| 引用支持率 | 答案完整且正确回答问题，关键事实能由答案显式引用的编号对应全文支持。17 题，缺引用或编号越界自动判失败，其余人工填写 `citation_support`。 |
+| 正确拒答率 | 答案明确说明资料不足，且没有猜测或给出无依据结论。3 题，人工填写 `correct_refusal`。 |
+
+复核时在对应字段填 JSON 的 `true` 或 `false`，并在 `review_note` 记录证据或失败原因。比如 q13 只回答「支付宝」即使引用正确，仍遗漏其他支付方式。模型或证据不足以判定时留 `null`。本节的报告独立于上述离线基线。
+
 ## 1. 准备
 
 ```bash

@@ -44,6 +44,8 @@ def healthz() -> dict:
 
 @app.post("/v1/signup", status_code=201)
 def signup(body: SignupIn) -> dict:
+    if not settings.allow_signup:
+        raise HTTPException(status_code=403, detail={"code": "signup_disabled"})
     email = body.email.strip().lower()
     if "@" not in email or email.startswith("@") or email.endswith("@"):
         raise HTTPException(status_code=422, detail={"code": "invalid_email"})
@@ -76,11 +78,11 @@ def me(user: dict = Depends(require_user)) -> dict:
 
 
 @app.post("/v1/documents", status_code=201)
-async def upload_document(
+def upload_document(
     file: UploadFile = File(...),
     user: dict = Depends(require_user),
 ) -> dict:
-    data = await file.read(settings.max_upload_bytes + 1)
+    data = file.file.read(settings.max_upload_bytes + 1)
     if len(data) > settings.max_upload_bytes:
         raise HTTPException(
             status_code=413,
@@ -114,20 +116,21 @@ def ask(body: AskIn, user: dict = Depends(require_user)) -> dict:
     if not chunks:
         raise HTTPException(status_code=409, detail={"code": "no_documents"})
 
-    allowed, usage = db.check_quota(user["id"], settings.free_queries)
-    if not allowed:
+    reservation, usage = db.reserve_query(user["id"], settings.free_queries)
+    if reservation is None:
         raise HTTPException(status_code=402, detail=_quota_detail(usage))
-
-    hits = rag.retrieve(body.question, chunks, body.k)
-    text = rag.answer(body.question, hits)
-
-    allowed, usage = db.consume_quota(user["id"], settings.free_queries)
-    if not allowed:
-        raise HTTPException(status_code=402, detail=_quota_detail(usage))
+    try:
+        hits = rag.retrieve(body.question, chunks, body.k)
+        text = rag.answer(body.question, hits)
+        sources = rag.build_sources(hits)
+        db.finish_query(reservation)
+    except Exception:
+        db.release_query(user["id"], reservation)
+        raise
 
     return {
         "answer": text,
-        "sources": rag.build_sources(hits),
+        "sources": sources,
         "usage": usage,
     }
 

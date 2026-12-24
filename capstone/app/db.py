@@ -153,40 +153,44 @@ def list_chunks(user_id: int) -> list[dict]:
     ]
 
 
-def check_quota(user_id: int, free_queries: int) -> tuple[bool, dict]:
-    """Check the quota without consuming it, so over-quota requests do not run the model."""
+def reserve_query(user_id: int, free_queries: int) -> tuple[int | None, dict]:
+    """在调用模型前原子预留一次额度。"""
     with connect() as conn:
-        row = conn.execute(
-            "SELECT plan, queries_used FROM users WHERE id = ?", (user_id,)
-        ).fetchone()
-    if row is None:
-        return False, {"reason": "user_not_found"}
-    limit = free_queries if row["plan"] == "free" else None
-    if limit is not None and row["queries_used"] >= limit:
-        return False, {"reason": "quota_exceeded", "limit": limit, "used": row["queries_used"]}
-    return True, {"plan": row["plan"], "used": row["queries_used"], "limit": limit}
-
-
-def consume_quota(user_id: int, free_queries: int) -> tuple[bool, dict]:
-    """Atomically check and increment the query counter."""
-    with connect() as conn:
+        conn.execute("BEGIN IMMEDIATE")
         row = conn.execute(
             "SELECT plan, queries_used FROM users WHERE id = ?", (user_id,)
         ).fetchone()
         if row is None:
-            return False, {"reason": "user_not_found"}
+            return None, {"reason": "user_not_found"}
         limit = free_queries if row["plan"] == "free" else None
         if limit is not None and row["queries_used"] >= limit:
-            return False, {"reason": "quota_exceeded", "limit": limit, "used": row["queries_used"]}
+            return None, {"reason": "quota_exceeded", "limit": limit, "used": row["queries_used"]}
         conn.execute(
             "UPDATE users SET queries_used = queries_used + 1 WHERE id = ?", (user_id,)
         )
-        conn.execute(
-            "INSERT INTO usage_log (user_id, kind, detail, created_at) VALUES (?, 'ask', '', ?)",
+        pending = conn.execute(
+            "INSERT INTO usage_log (user_id, kind, detail, created_at) VALUES (?, 'ask_pending', '', ?)",
             (user_id, now()),
         )
         conn.commit()
-        updated = conn.execute(
-            "SELECT plan, queries_used FROM users WHERE id = ?", (user_id,)
-        ).fetchone()
-    return True, {"plan": updated["plan"], "used": updated["queries_used"], "limit": limit}
+    return pending.lastrowid, {"plan": row["plan"], "used": row["queries_used"] + 1, "limit": limit}
+
+
+def finish_query(reservation: int) -> None:
+    with connect() as conn:
+        conn.execute(
+            "UPDATE usage_log SET kind = 'ask' WHERE id = ? AND kind = 'ask_pending'",
+            (reservation,),
+        )
+        conn.commit()
+
+
+def release_query(user_id: int, reservation: int) -> None:
+    with connect() as conn:
+        pending = conn.execute(
+            "DELETE FROM usage_log WHERE id = ? AND user_id = ? AND kind = 'ask_pending'",
+            (reservation, user_id),
+        )
+        if pending.rowcount:
+            conn.execute("UPDATE users SET queries_used = queries_used - 1 WHERE id = ?", (user_id,))
+        conn.commit()

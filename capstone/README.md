@@ -158,6 +158,14 @@ docker run --rm --pull=never -p 127.0.0.1:8082:8000 -v docqa-real-data:/data --a
 | `FREE_QUERIES` | `50` | 免费提问次数 |
 | `MAX_UPLOAD_BYTES` | `1048576` | 单文件上限 |
 | `FAKE_LLM` | `0` | `1` 时使用假模型 |
+| `ALLOW_SIGNUP` | `1` | 设为 `0` 时关闭注册，已签发的 API Key 仍可用。重启进程后生效。 |
+
+### 对外试用 / External pilot
+
+- 在仅本机可访问时预先创建试用账户，随后以 `ALLOW_SIGNUP=0` 重启。通过 HTTPS 反向代理提供访问，在代理限制请求体大小、上传和提问频率。真实模型与向量服务保持私有；试用先使用虚构文档。
+- Provision pilot accounts while the service is loopback-only, then restart with `ALLOW_SIGNUP=0`. Use an HTTPS reverse proxy with request size and upload/query rate limits. Keep model and embedding services private and use synthetic documents for the pilot.
+- 正常模型失败会退回预留额度。进程被强制终止时，`usage_log` 可能留下 `ask_pending`，试用前需约定停机后核对和退回的流程。
+- Model failures release the reserved quota. Forced termination can leave `ask_pending` records in `usage_log`. Define how to reconcile and refund those reservations with workers stopped before opening the pilot.
 
 ## 7. 上线前必须补的
 

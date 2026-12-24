@@ -4,7 +4,9 @@
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/text-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE-CODE)
 
-一本面向“有 Python 基础、想真正做出 AI 产品”的中文入门书；Java 读者可参考各章补充。
+面向有编程基础的 Python 和 Java 开发者，帮助读者做出自己的 AI 应用。公开实验以 Python 为主，部分章节有 Java 示例。
+
+A practical guide for Python and Java developers with programming experience. The public labs primarily use Python, with Java examples in selected chapters.
 
 - 作者：mch
 - 版本：1.3
@@ -28,7 +30,7 @@
 | `CHANGELOG.md` | 版本变更记录 |
 | `examples/` | 13 个实验目录（00–12）均已整理；其中 07 依赖较重 |
 | `capstone/` | 可运行的文档问答 MVP：API Key、上传、RAG、额度、测试、Docker |
-| `site/` | 需求验证落地页，已接 GitHub，未开售、不收款 |
+| `site/` | 落地页与购买页，销售状态和价格由 `site/config.js` 控制 |
 | `.build/` | 构建目录，含 Markdown → HTML 脚本与依赖，可忽略 |
 
 ## 快速开始
@@ -111,11 +113,11 @@ npm run serve
 
 三档都包含同一本完整正文，区别在交付物：
 
-| 档位 | 内容 | 意向价 |
+| 档位 | 内容 | 价格入口 |
 | --- | --- | --- |
 | 免费正文 | 完整正文、13 个实验目录、基础 DocQA capstone、20 条 RAG 评测基线 | ¥0 |
-| 实战交付包 | 版本化交付包、扩展评测（50–100 条）、生产级 capstone、部署清单、12 个月更新、集中答疑 | ¥69 |
-| 专业版 | 实战交付包 + Java 并行线 + 1 次代码 / 架构 review + 优先答疑 | ¥129 |
+| 实战交付包 | 版本化交付包、扩展评测（50–100 条）、生产级 capstone、部署清单、12 个月更新、集中答疑 | 落地页 |
+| 专业版 | 实战交付包 + Java 并行线 + 1 次代码 / 架构 review + 优先答疑 | 落地页 |
 
 付费内容不放在这个公开仓库，也不重复卖已经公开的 MIT 代码；它按商业许可独立提供。免费版不会收回。具体边界见 `PUBLISHING.md`。
 

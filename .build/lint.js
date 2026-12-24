@@ -48,3 +48,4 @@ console.log('md internal links:', mdLinks.length, 'missing:', [...new Set(missin
 
 const fences = lines.filter((l) => /^\s*(```+|~~~+)/.test(l)).length;
 console.log('fence markers:', fences, fences % 2 === 0 ? 'balanced' : 'UNBALANCED');
+if (issues.length || dup.length || missing.length || fences % 2 !== 0) process.exitCode = 1;
