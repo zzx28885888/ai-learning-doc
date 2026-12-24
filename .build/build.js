@@ -104,9 +104,9 @@ for (const g of groups) {
 const charCount = src.replace(/\s/g, '').length;
 const readMinutes = Math.max(1, Math.round(charCount / 300));
 const readHours = (readMinutes / 60).toFixed(1);
-const updated = '2026-12-15';
+const updated = '2026-12-21';
 const author = 'mch';
-const version = '1.2';
+const version = '1.3';
 
 const html = `<!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
